@@ -6,7 +6,7 @@ from html import escape
 
 PERIODS = {
     "test": "2026년 1~9월 최종 평가",
-    "validation": "2025년 1~12월 사후 집계",
+    "validation": "2025년 1~12월 수집일 기준",
     "selection": "2025년 1~12월 모델 선정 당시",
 }
 MODELS = {
@@ -60,7 +60,7 @@ def render_data_tables(data):
     market_period = f'{months[0]["month"]}~{months[-1]["month"]}'
     tables.append(table(
         "월별 실거래 단가",
-        f"{market_period} 서울 미해제 거래의 전용면적 ㎡당 중위가격",
+        f"{market_period} 서울 아파트 거래의 전용면적 ㎡당 가격 중앙값. 해제된 거래는 제외했다.",
         ["계약월", "거래 수(건)", "중위가격(만원/㎡)"],
         [(row["month"], f'{row["n"]:,}', number(row["ppm"])) for row in months],
     ))
@@ -70,7 +70,7 @@ def render_data_tables(data):
                      "평균 절대오차(억원)"]
     tables.append(table(
         "모델별 예측 성능",
-        "같은 평가 시점의 다섯 모델은 같은 거래 표본을 사용했다.",
+        "각 평가 시점에서 같은 거래 표본으로 다섯 모델을 비교했다.",
         ["모델", "평가 시점", "거래 수(건)", *metric_labels],
         [(MODELS[model], PERIODS[period], f'{row["n"]:,}', *[number(row[k]) for k in metrics])
          for period, models in data["comparison"].items()
@@ -80,7 +80,7 @@ def render_data_tables(data):
     selected = MODELS[data["selected"]]
     tables.append(table(
         "서울 전체와 자치구별 예측 성능",
-        f"{selected}의 미해제 거래 평가. 서울 전체 행은 같은 기간 25개 구를 합친 값이다.",
+        f"해제되지 않은 거래로 {selected}를 평가했다. 서울 전체 행은 같은 기간 25개 구의 거래를 함께 집계한 결과다.",
         ["지역", "평가 시점", "거래 수(건)", *metric_labels, "90% 예측구간 포함률(%)",
          "예측가 대비 구간폭 중앙값(%)"],
         [("서울 전체" if name == "all" else name, PERIODS[period], f'{row["n"]:,}',
@@ -89,7 +89,7 @@ def render_data_tables(data):
     ))
     tables.append(table(
         "비교 거래를 찾은 범위별 예측 성능",
-        f"최근 6개월 비교 거래를 찾은 범위별로 {selected}의 성능을 집계했다.",
+        f"최근 6개월 동안 같은 단지에서 비교 거래를 찾았을 때와 더 넓은 지역의 평균을 썼을 때의 {selected} 성능이다.",
         ["비교 거래 범위", "평가 시점", "거래 수(건)", *metric_labels],
         [(HISTORY[level], PERIODS[period], f'{row["n"]:,}', *[number(row[k]) for k in metrics])
          for period, levels in data["history"].items() for level, row in levels.items()],
@@ -97,12 +97,12 @@ def render_data_tables(data):
 
     r = data["rq2"]
     cancel_groups = [
-        ("관찰기간을 채운 전체 거래", r["n"], r["cancelled"]),
-        ("고가 잔차 상위 5%", r["top_n"], r["top_c"]),
+        ("계약 후 60일이 지난 전체 거래", r["n"], r["cancelled"]),
+        ("잔차율 상위 5%", r["top_n"], r["top_c"]),
     ]
     tables.append(table(
-        "고가 후보와 전체 거래의 해제율",
-        "2026년 1~9월 계약 거래 중 60일 관찰이 가능한 표본. 해제율은 각 행의 거래 수 기준이다.",
+        "잔차율 상위 5%와 전체 거래의 계약 해제율",
+        "2026년 1~9월 계약 후 60일이 지난 거래를 집계했다. 각 집단의 해제 건수를 해당 집단의 거래 수로 나눴다.",
         ["집단", "거래 수(건)", "60일 내 해제(건)", "60일 내 해제율(%)"],
         [(name, f"{count:,}", f"{cancelled:,}", number(100 * cancelled / count))
          for name, count, cancelled in cancel_groups],
@@ -122,8 +122,8 @@ def render_data_tables(data):
                      f'{group["above_interval"]:,}', number(group["median_actual"]),
                      number(group["median_prediction"]), number(group["median_residual"])))
     tables.append(table(
-        "고가 잔차 상위 50건의 비교 근거",
-        "2026년 1~9월 60일 관찰 표본에서 실거래가가 예측가를 웃돈 비율이 큰 순서로 집계했다.",
+        "잔차율 상위 50건의 가격과 비교 거래",
+        "2026년 1~9월 계약 후 60일이 지난 거래를 대상으로 실거래가가 예측가를 웃돈 비율이 큰 순서로 집계했다.",
         ["잔차율 순위", "거래 수(건)", "비교 거래 없음(건)", "예측구간 상단 초과(건)",
          "실거래가 중앙값(억원)", "예측가 중앙값(억원)", "잔차율 중앙값(%)"],
         rows,

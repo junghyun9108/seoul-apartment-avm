@@ -1,6 +1,6 @@
 # 서울 아파트 실거래가 예측과 이상거래 후보 선별
 
-**[인터랙티브 보고서 열기](https://junghyun9108.github.io/seoul-apartment-avm/)** · [오프라인용 HTML 다운로드](https://raw.githubusercontent.com/junghyun9108/seoul-apartment-avm/main/docs/index.html)
+**[인터랙티브 보고서 열기](https://junghyun9108.github.io/seoul-apartment-avm/)** · [오프라인용 HTML 다운로드](https://github.com/junghyun9108/seoul-apartment-avm/releases/download/report-v3/seoul-apartment-report-v3.html)
 
 서울 아파트 매매 기록으로 계약 시점의 참고가격을 추정하고, 최근 비교 거래가 부족하거나 예측가격을 크게 벗어난 거래를 어떻게 해석할지 살펴본 대학원 팀프로젝트다. 공개 보고서에는 지역·기간별 집계와 연구 결과를 담았다. HTML을 내려받으면 인터넷 연결 없이 열람할 수 있다.
 

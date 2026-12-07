@@ -57,12 +57,12 @@ def initial_view(data):
         if row:
             history.append(rate_row(label, f'{row["n"]:,}건', pct(row["mape_pct"])))
     cancel = []
-    for name, population, cancelled in (("관찰기간을 채운 전체 거래", alerts["n"], alerts["cancelled"]),
-                                       ("고가 잔차 상위 5%", alerts["top_n"], alerts["top_c"])):
+    for name, population, cancelled in (("계약 후 60일이 지난 전체 거래", alerts["n"], alerts["cancelled"]),
+                                       ("잔차율 상위 5%", alerts["top_n"], alerts["top_c"])):
         cancel.append(rate_row(name, f"{population:,}건 중 {cancelled:,}건 해제", pct(100 * cancelled / population)))
 
     return {
-        "excess-intro": f'{bound["selected_model_over_n"] - bound["baseline_fraction_over_n"]:,}건 늘었습니다.',
+        "excess-intro": f'{bound["selected_model_over_n"] - bound["baseline_fraction_over_n"]:,}',
         "hero-mape": pct(selected["mape_pct"]), "hero-hit": pct(selected["hit10_pct"]),
         "hero-over": pct(selected["over10_pct"]), "hero-baseline": pct(baseline["mape_pct"]),
         "hero-overbase": pct(baseline["over10_pct"]),
@@ -75,7 +75,7 @@ def initial_view(data):
         "model-sample": f'{selected["n"]:,}', "model-bars": "".join(bars), "model-table": "".join(model_rows),
         "boost-basic": pct(test["boost_basic"]["mape_pct"]), "boost-expanded": pct(test["boost_expanded"]["mape_pct"]),
         "quarters": str(sum(delta > 0 for delta in data["rq3"].values())),
-        "district-sample": f'미해제 거래 {district["n"]:,}건', "district-mape": pct(district["mape_pct"]),
+        "district-sample": f'해제되지 않은 거래 {district["n"]:,}건', "district-mape": pct(district["mape_pct"]),
         "district-hit": pct(district["hit10_pct"]), "district-coverage": pct(district["coverage_pct"]),
         "district-width": pct(district["median_width_pct"]), "history-list": "".join(history),
         "cancel-rates": "".join(cancel), "cancel-share": pct(100 * alerts["top_c"] / alerts["cancelled"]),
