@@ -2,8 +2,11 @@
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 from statistics import median
+from data_tables import render_data_tables
+from initial_view import initial_view
 
 HERE = Path(__file__).resolve().parent
 
@@ -120,8 +123,11 @@ def main():
     payload=json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False).replace("<","\\u003c")
     template=(HERE/"template.html").read_text(encoding="utf-8")
     assert template.count("__REVIEWED_DATA__")==1
+    fields = initial_view(data)
+    fields["data-tables"] = render_data_tables(data)
+    markup = re.sub(r"\{\{([a-z][a-z0-9-]*)\}\}", lambda match: fields[match[1]], template)
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(template.replace("__REVIEWED_DATA__",payload),encoding="utf-8",newline="\n")
+    args.output.write_text(markup.replace("__REVIEWED_DATA__",payload),encoding="utf-8",newline="\n")
     print(f"{args.output.name} · {args.output.stat().st_size:,} bytes")
 
 
