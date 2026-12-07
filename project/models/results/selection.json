@@ -1,0 +1,70 @@
+{
+  "selected": "rf",
+  "selected_tree_leaves": 31,
+  "expanded_features": [
+    "area",
+    "floor",
+    "age",
+    "gu",
+    "dong_key",
+    "history_n",
+    "complex_n",
+    "log_baseline",
+    "log_dong",
+    "log_gu",
+    "month_index",
+    "cluster",
+    "policy_rate_lag1",
+    "station_m",
+    "geo_known"
+  ],
+  "rule": "lowest common-row MAPE in validation, only information available before test start",
+  "candidate_metrics": [
+    {
+      "model": "baseline",
+      "n": 71590,
+      "mape_pct": 10.000756463429331,
+      "hit10_pct": 73.7030311496019,
+      "mae_eok": 1.2517513047407856,
+      "r2_total_price": 0.9188750057088967,
+      "over10_pct": 10.008381058807096
+    },
+    {
+      "model": "hedonic",
+      "n": 71590,
+      "mape_pct": 21.867710493803916,
+      "hit10_pct": 25.46445034222657,
+      "mae_eok": 3.3037277598394152,
+      "r2_total_price": 0.6216489435807221,
+      "over10_pct": 11.941611956977232
+    },
+    {
+      "model": "rf",
+      "n": 71590,
+      "mape_pct": 6.837885177968476,
+      "hit10_pct": 81.97792987847464,
+      "mae_eok": 0.9043220021239385,
+      "r2_total_price": 0.9530646439725664,
+      "over10_pct": 8.255342924989524
+    },
+    {
+      "model": "boost_basic",
+      "n": 71590,
+      "mape_pct": 19.89961244672158,
+      "hit10_pct": 28.55985472831401,
+      "mae_eok": 3.1387247963035305,
+      "r2_total_price": 0.6561417269129406,
+      "over10_pct": 12.216790054476883
+    },
+    {
+      "model": "boost_expanded",
+      "n": 71590,
+      "mape_pct": 6.890370630526273,
+      "hit10_pct": 80.90375750803184,
+      "mae_eok": 0.949825862624227,
+      "r2_total_price": 0.9402004001774267,
+      "over10_pct": 8.07515016063696
+    }
+  ],
+  "fixed_test_start": "2026-01-01"
+}

@@ -1,0 +1,32 @@
+{
+  "raw_complexes": 2900,
+  "with_coords": 2860,
+  "raw_station_master": 784,
+  "regional_station_entries": 698,
+  "min_max_active_station_entries": [
+    536,
+    549
+  ],
+  "trade_rows": 371738,
+  "distance_rows": 188910,
+  "matched_share": 0.50818,
+  "within_500m_rows": 98104,
+  "matched_complexes": 1617,
+  "match_method_counts": {
+    "unmatched": 182018,
+    "unique_parcel_and_year": 78314,
+    "unique_name": 75448,
+    "name_and_lot": 35481,
+    "approval_year_conflict": 408,
+    "before_approval": 69
+  },
+  "source_sha256": {
+    "complexes.csv": "f91032ce6635876a4169d56502afcc598f35bb7e9a803ad30c6de344a53a8676",
+    "monthly_ridership.csv": "752884707b9071d796edd9edb9553318e818e157818ecdd09957349ed20e3ace",
+    "openings.zip": "a045c00dced1ab674bc3b7d56eb6b5e066f1a0f6ad11008676291210802157b3",
+    "stations.csv": "30e2eb633ac78904029b69fb0b9c48d3aee74b1493e93469af42837697421d08",
+    "station_master.csv": "bd20809626417942cf8c76c81818fdec221336067ad3a38c30f04c914cbc3afb"
+  },
+  "trades_sha256": "a961f46ea9e6389c17acb6da92db34e86e4abd14b09ab0e6fce85e4ab0241c47",
+  "trade_geo_sha256": "0e4468db4b9d22ac2277f216c1508fba7f573f042e9c3df4ab728010fadb6d17"
+}

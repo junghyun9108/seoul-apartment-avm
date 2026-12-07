@@ -1,0 +1,13 @@
+{
+  "predictions": 134984,
+  "unique_source_rows": 134984,
+  "reference_rows_checked": 32,
+  "max_abs_unit_price_difference_from_direct_enumeration": 4.787705165654188e-07,
+  "comparison_rows_recomputed": 10,
+  "baseline_csv_minus_unrounded_hit_count": {
+    "test": -1,
+    "validation": -11
+  },
+  "all_unrounded_baseline_and_exported_model_hit_rates_verified": true,
+  "result": "PASS"
+}

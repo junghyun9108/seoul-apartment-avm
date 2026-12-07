@@ -1,0 +1,61 @@
+{
+  "period": "2020-01-01/2024-12-31",
+  "snapshot": "2026-12-08 KST",
+  "raw_n": 233456,
+  "known_cancelled_excluded": 9027,
+  "cancelled_after_train_end_retained": 497,
+  "domain_excluded_after_cancellations": 7844,
+  "monthly_total_n": 216585,
+  "missing_regressors_excluded": 1,
+  "city_min_transaction_month": {
+    "month": "2022-09",
+    "n": 458
+  },
+  "city_max_transaction_month": {
+    "month": "2020-06",
+    "n": 15450
+  },
+  "stl": {
+    "period": 12,
+    "robust": true,
+    "groups": 26,
+    "months_per_group": 60,
+    "groups_without_price_stl": [
+      "종로구"
+    ],
+    "no_sale_months": [
+      {
+        "gu": "종로구",
+        "month": "2022-10"
+      }
+    ]
+  },
+  "hedonic": {
+    "n": 216584,
+    "n_parameters": 87,
+    "n_clusters": 7960,
+    "gu_reference": "강남구",
+    "month_reference": "2020-01",
+    "r_squared": 0.5722981205083051,
+    "bp_koenker_nR2": 22215.39163065772,
+    "bp_df": 86,
+    "bp_p": 0.0,
+    "bp_reference": "Koenker studentized LM (asymptotic, ignores cluster dependence)",
+    "vif": {
+      "area_per_10m2": 1.0993636495565293,
+      "age_per_10yr": 1.1912019197231427,
+      "floor_per_10": 1.0751588804420182
+    },
+    "marginal_per_10_percent": {
+      "area_per_10m2": -2.157591599949852,
+      "age_per_10yr": -4.040688555348084,
+      "floor_per_10": 11.390358347620342
+    },
+    "residual_quantile_01_50_99": [
+      -0.9058687352374512,
+      0.018413679730572508,
+      0.6906759259067121
+    ],
+    "rmse_log": 0.30659248429813263
+  }
+}

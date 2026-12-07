@@ -1,0 +1,1209 @@
+{
+  "comparison": {
+    "test": {
+      "baseline": {
+        "mape_pct": 12.010028,
+        "hit10_pct": 66.254951,
+        "over10_pct": 11.576811,
+        "mae_eok": 1.308235,
+        "n": 51249
+      },
+      "hedonic": {
+        "mape_pct": 25.431827,
+        "hit10_pct": 20.972117,
+        "over10_pct": 13.227575,
+        "mae_eok": 3.453163,
+        "n": 51249
+      },
+      "rf": {
+        "mape_pct": 8.607838,
+        "hit10_pct": 73.609241,
+        "over10_pct": 14.279303,
+        "mae_eok": 1.101992,
+        "n": 51249
+      },
+      "boost_basic": {
+        "mape_pct": 22.609429,
+        "hit10_pct": 23.815099,
+        "over10_pct": 13.135866,
+        "mae_eok": 3.186767,
+        "n": 51249
+      },
+      "boost_expanded": {
+        "mape_pct": 8.418396,
+        "hit10_pct": 74.342914,
+        "over10_pct": 13.325138,
+        "mae_eok": 1.080738,
+        "n": 51249
+      }
+    },
+    "validation": {
+      "baseline": {
+        "mape_pct": 10.051267,
+        "hit10_pct": 73.481399,
+        "over10_pct": 10.076936,
+        "mae_eok": 1.244666,
+        "n": 75777
+      },
+      "hedonic": {
+        "mape_pct": 21.953557,
+        "hit10_pct": 25.399528,
+        "over10_pct": 12.030035,
+        "mae_eok": 3.291049,
+        "n": 75777
+      },
+      "rf": {
+        "mape_pct": 6.869869,
+        "hit10_pct": 81.811104,
+        "over10_pct": 8.333663,
+        "mae_eok": 0.898835,
+        "n": 75777
+      },
+      "boost_basic": {
+        "mape_pct": 19.962762,
+        "hit10_pct": 28.488855,
+        "over10_pct": 12.225345,
+        "mae_eok": 3.122464,
+        "n": 75777
+      },
+      "boost_expanded": {
+        "mape_pct": 6.921593,
+        "hit10_pct": 80.775169,
+        "over10_pct": 8.092165,
+        "mae_eok": 0.944909,
+        "n": 75777
+      }
+    },
+    "selection": {
+      "baseline": {
+        "mape_pct": 10.000756,
+        "hit10_pct": 73.707222,
+        "over10_pct": 10.004191,
+        "mae_eok": 1.251751,
+        "n": 71590
+      },
+      "hedonic": {
+        "mape_pct": 21.86771,
+        "hit10_pct": 25.46445,
+        "over10_pct": 11.941612,
+        "mae_eok": 3.303728,
+        "n": 71590
+      },
+      "rf": {
+        "mape_pct": 6.837885,
+        "hit10_pct": 81.97793,
+        "over10_pct": 8.255343,
+        "mae_eok": 0.904322,
+        "n": 71590
+      },
+      "boost_basic": {
+        "mape_pct": 19.899612,
+        "hit10_pct": 28.559855,
+        "over10_pct": 12.21679,
+        "mae_eok": 3.138725,
+        "n": 71590
+      },
+      "boost_expanded": {
+        "mape_pct": 6.890371,
+        "hit10_pct": 80.903758,
+        "over10_pct": 8.07515,
+        "mae_eok": 0.949826,
+        "n": 71590
+      }
+    }
+  },
+  "district": {
+    "test": {
+      "all": {
+        "mape_pct": 8.607838,
+        "hit10_pct": 73.609241,
+        "over10_pct": 14.279303,
+        "mae_eok": 1.101992,
+        "n": 51249,
+        "coverage_pct": 83.238697,
+        "median_width_pct": 23.527328
+      },
+      "강남구": {
+        "mape_pct": 13.192273,
+        "hit10_pct": 50.125188,
+        "over10_pct": 38.507762,
+        "mae_eok": 3.676412,
+        "n": 1997,
+        "coverage_pct": 87.931898,
+        "median_width_pct": 39.727797
+      },
+      "강동구": {
+        "mape_pct": 11.514878,
+        "hit10_pct": 64.150198,
+        "over10_pct": 24.703557,
+        "mae_eok": 1.439552,
+        "n": 2530,
+        "coverage_pct": 82.450593,
+        "median_width_pct": 25.998888
+      },
+      "강북구": {
+        "mape_pct": 6.290172,
+        "hit10_pct": 83.445378,
+        "over10_pct": 4.369748,
+        "mae_eok": 0.452082,
+        "n": 1190,
+        "coverage_pct": 81.596639,
+        "median_width_pct": 17.910594
+      },
+      "강서구": {
+        "mape_pct": 8.293897,
+        "hit10_pct": 75.176504,
+        "over10_pct": 11.606891,
+        "mae_eok": 0.672408,
+        "n": 3541,
+        "coverage_pct": 83.507484,
+        "median_width_pct": 21.909393
+      },
+      "관악구": {
+        "mape_pct": 7.15608,
+        "hit10_pct": 79.182561,
+        "over10_pct": 6.920981,
+        "mae_eok": 0.606677,
+        "n": 1835,
+        "coverage_pct": 81.416894,
+        "median_width_pct": 19.192302
+      },
+      "광진구": {
+        "mape_pct": 11.772865,
+        "hit10_pct": 58.031838,
+        "over10_pct": 25.759768,
+        "mae_eok": 1.711032,
+        "n": 691,
+        "coverage_pct": 86.83068,
+        "median_width_pct": 31.314986
+      },
+      "구로구": {
+        "mape_pct": 7.476418,
+        "hit10_pct": 79.301252,
+        "over10_pct": 7.81147,
+        "mae_eok": 0.542319,
+        "n": 3034,
+        "coverage_pct": 78.576137,
+        "median_width_pct": 19.963067
+      },
+      "금천구": {
+        "mape_pct": 5.832029,
+        "hit10_pct": 85.714286,
+        "over10_pct": 7.142857,
+        "mae_eok": 0.369124,
+        "n": 1050,
+        "coverage_pct": 88.0,
+        "median_width_pct": 21.839545
+      },
+      "노원구": {
+        "mape_pct": 6.575272,
+        "hit10_pct": 80.844002,
+        "over10_pct": 5.705706,
+        "mae_eok": 0.424504,
+        "n": 6327,
+        "coverage_pct": 79.864075,
+        "median_width_pct": 19.678578
+      },
+      "도봉구": {
+        "mape_pct": 6.990886,
+        "hit10_pct": 78.965667,
+        "over10_pct": 6.475445,
+        "mae_eok": 0.402314,
+        "n": 2301,
+        "coverage_pct": 83.181226,
+        "median_width_pct": 23.506915
+      },
+      "동대문구": {
+        "mape_pct": 7.534502,
+        "hit10_pct": 76.143329,
+        "over10_pct": 7.873645,
+        "mae_eok": 0.731015,
+        "n": 2121,
+        "coverage_pct": 80.622348,
+        "median_width_pct": 20.195044
+      },
+      "동작구": {
+        "mape_pct": 9.297297,
+        "hit10_pct": 70.924073,
+        "over10_pct": 19.305474,
+        "mae_eok": 1.257115,
+        "n": 1699,
+        "coverage_pct": 87.463214,
+        "median_width_pct": 25.466194
+      },
+      "마포구": {
+        "mape_pct": 9.430686,
+        "hit10_pct": 67.849687,
+        "over10_pct": 22.059847,
+        "mae_eok": 1.418177,
+        "n": 1437,
+        "coverage_pct": 89.839944,
+        "median_width_pct": 27.56908
+      },
+      "서대문구": {
+        "mape_pct": 7.654234,
+        "hit10_pct": 78.955224,
+        "over10_pct": 9.253731,
+        "mae_eok": 0.724731,
+        "n": 2010,
+        "coverage_pct": 84.577114,
+        "median_width_pct": 20.183774
+      },
+      "서초구": {
+        "mape_pct": 13.859273,
+        "hit10_pct": 53.43465,
+        "over10_pct": 30.273556,
+        "mae_eok": 3.66123,
+        "n": 1645,
+        "coverage_pct": 84.255319,
+        "median_width_pct": 39.933011
+      },
+      "성동구": {
+        "mape_pct": 10.274475,
+        "hit10_pct": 61.484099,
+        "over10_pct": 28.975265,
+        "mae_eok": 1.94838,
+        "n": 1132,
+        "coverage_pct": 89.575972,
+        "median_width_pct": 27.696111
+      },
+      "성북구": {
+        "mape_pct": 7.149538,
+        "hit10_pct": 81.59948,
+        "over10_pct": 4.973992,
+        "mae_eok": 0.653905,
+        "n": 3076,
+        "coverage_pct": 75.0,
+        "median_width_pct": 16.675488
+      },
+      "송파구": {
+        "mape_pct": 10.251728,
+        "hit10_pct": 64.002642,
+        "over10_pct": 28.401585,
+        "mae_eok": 2.013541,
+        "n": 3028,
+        "coverage_pct": 86.988111,
+        "median_width_pct": 29.497243
+      },
+      "양천구": {
+        "mape_pct": 11.659143,
+        "hit10_pct": 68.365738,
+        "over10_pct": 22.911193,
+        "mae_eok": 1.34932,
+        "n": 1903,
+        "coverage_pct": 86.389911,
+        "median_width_pct": 26.291674
+      },
+      "영등포구": {
+        "mape_pct": 8.619314,
+        "hit10_pct": 72.506739,
+        "over10_pct": 14.914645,
+        "mae_eok": 1.218318,
+        "n": 2226,
+        "coverage_pct": 85.354897,
+        "median_width_pct": 24.230469
+      },
+      "용산구": {
+        "mape_pct": 11.759182,
+        "hit10_pct": 60.700389,
+        "over10_pct": 27.496757,
+        "mae_eok": 2.872946,
+        "n": 771,
+        "coverage_pct": 86.90013,
+        "median_width_pct": 32.007768
+      },
+      "은평구": {
+        "mape_pct": 6.814435,
+        "hit10_pct": 82.619048,
+        "over10_pct": 8.928571,
+        "mae_eok": 0.557769,
+        "n": 2520,
+        "coverage_pct": 88.134921,
+        "median_width_pct": 19.154076
+      },
+      "종로구": {
+        "mape_pct": 11.165426,
+        "hit10_pct": 68.105516,
+        "over10_pct": 11.990408,
+        "mae_eok": 1.435988,
+        "n": 417,
+        "coverage_pct": 83.453237,
+        "median_width_pct": 23.76265
+      },
+      "중구": {
+        "mape_pct": 11.024383,
+        "hit10_pct": 70.496894,
+        "over10_pct": 20.496894,
+        "mae_eok": 1.112605,
+        "n": 644,
+        "coverage_pct": 84.47205,
+        "median_width_pct": 24.856892
+      },
+      "중랑구": {
+        "mape_pct": 6.358149,
+        "hit10_pct": 82.156309,
+        "over10_pct": 5.178908,
+        "mae_eok": 0.423584,
+        "n": 2124,
+        "coverage_pct": 78.389831,
+        "median_width_pct": 19.217472
+      }
+    },
+    "validation": {
+      "all": {
+        "mape_pct": 6.869869,
+        "hit10_pct": 81.811104,
+        "over10_pct": 8.333663,
+        "mae_eok": 0.898835,
+        "n": 75777,
+        "coverage_pct": 86.024783,
+        "median_width_pct": 20.188162
+      },
+      "강남구": {
+        "mape_pct": 9.513359,
+        "hit10_pct": 72.902728,
+        "over10_pct": 11.219763,
+        "mae_eok": 2.546682,
+        "n": 3886,
+        "coverage_pct": 82.141019,
+        "median_width_pct": 27.817416
+      },
+      "강동구": {
+        "mape_pct": 6.798595,
+        "hit10_pct": 82.339822,
+        "over10_pct": 7.765612,
+        "mae_eok": 0.781876,
+        "n": 4932,
+        "coverage_pct": 85.198702,
+        "median_width_pct": 18.76924
+      },
+      "강북구": {
+        "mape_pct": 5.097794,
+        "hit10_pct": 89.44591,
+        "over10_pct": 6.420405,
+        "mae_eok": 0.291587,
+        "n": 1137,
+        "coverage_pct": 93.403694,
+        "median_width_pct": 18.005284
+      },
+      "강서구": {
+        "mape_pct": 6.789582,
+        "hit10_pct": 83.147632,
+        "over10_pct": 7.404828,
+        "mae_eok": 0.514657,
+        "n": 4308,
+        "coverage_pct": 90.784587,
+        "median_width_pct": 21.260829
+      },
+      "관악구": {
+        "mape_pct": 5.908838,
+        "hit10_pct": 86.40291,
+        "over10_pct": 6.184629,
+        "mae_eok": 0.434934,
+        "n": 2199,
+        "coverage_pct": 89.586176,
+        "median_width_pct": 17.816979
+      },
+      "광진구": {
+        "mape_pct": 8.848731,
+        "hit10_pct": 69.368907,
+        "over10_pct": 8.722422,
+        "mae_eok": 1.236736,
+        "n": 1949,
+        "coverage_pct": 77.373012,
+        "median_width_pct": 20.439873
+      },
+      "구로구": {
+        "mape_pct": 5.957367,
+        "hit10_pct": 85.135135,
+        "over10_pct": 8.705217,
+        "mae_eok": 0.397909,
+        "n": 3182,
+        "coverage_pct": 88.529227,
+        "median_width_pct": 19.156737
+      },
+      "금천구": {
+        "mape_pct": 6.429735,
+        "hit10_pct": 84.624413,
+        "over10_pct": 10.56338,
+        "mae_eok": 0.371677,
+        "n": 852,
+        "coverage_pct": 90.84507,
+        "median_width_pct": 23.712341
+      },
+      "노원구": {
+        "mape_pct": 5.418911,
+        "hit10_pct": 87.709186,
+        "over10_pct": 6.954258,
+        "mae_eok": 0.333063,
+        "n": 5378,
+        "coverage_pct": 90.182224,
+        "median_width_pct": 20.135976
+      },
+      "도봉구": {
+        "mape_pct": 6.31134,
+        "hit10_pct": 84.65877,
+        "over10_pct": 8.403835,
+        "mae_eok": 0.330734,
+        "n": 1773,
+        "coverage_pct": 89.227298,
+        "median_width_pct": 25.751149
+      },
+      "동대문구": {
+        "mape_pct": 5.544711,
+        "hit10_pct": 86.044545,
+        "over10_pct": 8.570623,
+        "mae_eok": 0.469393,
+        "n": 3547,
+        "coverage_pct": 90.978292,
+        "median_width_pct": 17.977703
+      },
+      "동작구": {
+        "mape_pct": 6.175496,
+        "hit10_pct": 84.501062,
+        "over10_pct": 5.679406,
+        "mae_eok": 0.789804,
+        "n": 3768,
+        "coverage_pct": 81.820594,
+        "median_width_pct": 17.690271
+      },
+      "마포구": {
+        "mape_pct": 6.414893,
+        "hit10_pct": 83.148615,
+        "over10_pct": 6.372796,
+        "mae_eok": 0.914371,
+        "n": 3970,
+        "coverage_pct": 83.375315,
+        "median_width_pct": 19.048201
+      },
+      "서대문구": {
+        "mape_pct": 6.582383,
+        "hit10_pct": 85.257256,
+        "over10_pct": 8.641161,
+        "mae_eok": 0.586972,
+        "n": 3032,
+        "coverage_pct": 86.477573,
+        "median_width_pct": 17.481832
+      },
+      "서초구": {
+        "mape_pct": 10.113524,
+        "hit10_pct": 68.952576,
+        "over10_pct": 14.500171,
+        "mae_eok": 2.49485,
+        "n": 2931,
+        "coverage_pct": 80.893893,
+        "median_width_pct": 31.226694
+      },
+      "성동구": {
+        "mape_pct": 7.253377,
+        "hit10_pct": 79.011444,
+        "over10_pct": 6.939372,
+        "mae_eok": 1.244924,
+        "n": 4107,
+        "coverage_pct": 79.206233,
+        "median_width_pct": 18.560132
+      },
+      "성북구": {
+        "mape_pct": 4.885322,
+        "hit10_pct": 91.002879,
+        "over10_pct": 5.518234,
+        "mae_eok": 0.376653,
+        "n": 4168,
+        "coverage_pct": 92.730326,
+        "median_width_pct": 16.656216
+      },
+      "송파구": {
+        "mape_pct": 7.635666,
+        "hit10_pct": 77.811264,
+        "over10_pct": 8.909399,
+        "mae_eok": 1.285158,
+        "n": 5309,
+        "coverage_pct": 84.04596,
+        "median_width_pct": 23.438395
+      },
+      "양천구": {
+        "mape_pct": 8.564736,
+        "hit10_pct": 77.099912,
+        "over10_pct": 11.93634,
+        "mae_eok": 1.028198,
+        "n": 3393,
+        "coverage_pct": 80.34188,
+        "median_width_pct": 20.566771
+      },
+      "영등포구": {
+        "mape_pct": 6.129013,
+        "hit10_pct": 83.42233,
+        "over10_pct": 7.014563,
+        "mae_eok": 0.853531,
+        "n": 4120,
+        "coverage_pct": 85.752427,
+        "median_width_pct": 18.971754
+      },
+      "용산구": {
+        "mape_pct": 10.049845,
+        "hit10_pct": 68.21975,
+        "over10_pct": 13.838665,
+        "mae_eok": 2.17054,
+        "n": 1438,
+        "coverage_pct": 83.866481,
+        "median_width_pct": 26.547723
+      },
+      "은평구": {
+        "mape_pct": 6.345009,
+        "hit10_pct": 84.536082,
+        "over10_pct": 9.167894,
+        "mae_eok": 0.462567,
+        "n": 2716,
+        "coverage_pct": 91.310751,
+        "median_width_pct": 18.863264
+      },
+      "종로구": {
+        "mape_pct": 8.643701,
+        "hit10_pct": 77.234401,
+        "over10_pct": 11.298482,
+        "mae_eok": 0.938223,
+        "n": 593,
+        "coverage_pct": 86.003373,
+        "median_width_pct": 20.280624
+      },
+      "중구": {
+        "mape_pct": 7.44859,
+        "hit10_pct": 78.156997,
+        "over10_pct": 9.982935,
+        "mae_eok": 0.873422,
+        "n": 1172,
+        "coverage_pct": 81.911263,
+        "median_width_pct": 18.671361
+      },
+      "중랑구": {
+        "mape_pct": 5.988733,
+        "hit10_pct": 82.681273,
+        "over10_pct": 7.094418,
+        "mae_eok": 0.339546,
+        "n": 1917,
+        "coverage_pct": 89.254043,
+        "median_width_pct": 21.027403
+      }
+    }
+  },
+  "history": {
+    "test": {
+      "complex_area": {
+        "mape_pct": 7.114881,
+        "hit10_pct": 77.745577,
+        "over10_pct": 12.106685,
+        "mae_eok": 0.940026,
+        "n": 45892
+      },
+      "dong": {
+        "mape_pct": 21.347874,
+        "hit10_pct": 38.282278,
+        "over10_pct": 32.850968,
+        "mae_eok": 2.469359,
+        "n": 5321
+      },
+      "gu": {
+        "mape_pct": 28.747465,
+        "hit10_pct": 22.222222,
+        "over10_pct": 38.888889,
+        "mae_eok": 5.467036,
+        "n": 36
+      }
+    },
+    "validation": {
+      "complex_area": {
+        "mape_pct": 5.408027,
+        "hit10_pct": 86.929882,
+        "over10_pct": 5.116619,
+        "mae_eok": 0.774864,
+        "n": 68385
+      },
+      "dong": {
+        "mape_pct": 20.406681,
+        "hit10_pct": 34.274249,
+        "over10_pct": 37.927217,
+        "mae_eok": 2.055905,
+        "n": 7227
+      },
+      "gu": {
+        "mape_pct": 19.824592,
+        "hit10_pct": 42.424242,
+        "over10_pct": 45.454545,
+        "mae_eok": 1.59963,
+        "n": 165
+      }
+    }
+  },
+  "selected": "rf",
+  "monthly": [
+    {
+      "month": "2020-01",
+      "n": 6361,
+      "ppm": 805.034
+    },
+    {
+      "month": "2020-02",
+      "n": 8128,
+      "ppm": 821.276
+    },
+    {
+      "month": "2020-03",
+      "n": 4299,
+      "ppm": 796.658
+    },
+    {
+      "month": "2020-04",
+      "n": 2904,
+      "ppm": 808.993
+    },
+    {
+      "month": "2020-05",
+      "n": 5411,
+      "ppm": 914.475
+    },
+    {
+      "month": "2020-06",
+      "n": 15450,
+      "ppm": 986.741
+    },
+    {
+      "month": "2020-07",
+      "n": 10446,
+      "ppm": 1013.972
+    },
+    {
+      "month": "2020-08",
+      "n": 4869,
+      "ppm": 1083.593
+    },
+    {
+      "month": "2020-09",
+      "n": 3662,
+      "ppm": 1088.813
+    },
+    {
+      "month": "2020-10",
+      "n": 4169,
+      "ppm": 1061.446
+    },
+    {
+      "month": "2020-11",
+      "n": 6152,
+      "ppm": 1148.019
+    },
+    {
+      "month": "2020-12",
+      "n": 7355,
+      "ppm": 1198.257
+    },
+    {
+      "month": "2021-01",
+      "n": 5563,
+      "ppm": 1186.809
+    },
+    {
+      "month": "2021-02",
+      "n": 3651,
+      "ppm": 1170.177
+    },
+    {
+      "month": "2021-03",
+      "n": 3572,
+      "ppm": 1150.046
+    },
+    {
+      "month": "2021-04",
+      "n": 3474,
+      "ppm": 1210.72
+    },
+    {
+      "month": "2021-05",
+      "n": 4512,
+      "ppm": 1201.66
+    },
+    {
+      "month": "2021-06",
+      "n": 3816,
+      "ppm": 1201.905
+    },
+    {
+      "month": "2021-07",
+      "n": 4552,
+      "ppm": 1249.791
+    },
+    {
+      "month": "2021-08",
+      "n": 3919,
+      "ppm": 1300.26
+    },
+    {
+      "month": "2021-09",
+      "n": 2568,
+      "ppm": 1361.542
+    },
+    {
+      "month": "2021-10",
+      "n": 2057,
+      "ppm": 1341.808
+    },
+    {
+      "month": "2021-11",
+      "n": 1175,
+      "ppm": 1310.328
+    },
+    {
+      "month": "2021-12",
+      "n": 1004,
+      "ppm": 1299.401
+    },
+    {
+      "month": "2022-01",
+      "n": 977,
+      "ppm": 1174.651
+    },
+    {
+      "month": "2022-02",
+      "n": 701,
+      "ppm": 1226.667
+    },
+    {
+      "month": "2022-03",
+      "n": 1298,
+      "ppm": 1251.282
+    },
+    {
+      "month": "2022-04",
+      "n": 1603,
+      "ppm": 1307.628
+    },
+    {
+      "month": "2022-05",
+      "n": 1530,
+      "ppm": 1236.297
+    },
+    {
+      "month": "2022-06",
+      "n": 810,
+      "ppm": 1263.046
+    },
+    {
+      "month": "2022-07",
+      "n": 558,
+      "ppm": 1219.724
+    },
+    {
+      "month": "2022-08",
+      "n": 550,
+      "ppm": 1155.556
+    },
+    {
+      "month": "2022-09",
+      "n": 458,
+      "ppm": 1147.343
+    },
+    {
+      "month": "2022-10",
+      "n": 464,
+      "ppm": 1090.15
+    },
+    {
+      "month": "2022-11",
+      "n": 667,
+      "ppm": 1168.232
+    },
+    {
+      "month": "2022-12",
+      "n": 683,
+      "ppm": 1160.342
+    },
+    {
+      "month": "2023-01",
+      "n": 1325,
+      "ppm": 1189.635
+    },
+    {
+      "month": "2023-02",
+      "n": 2365,
+      "ppm": 1224.538
+    },
+    {
+      "month": "2023-03",
+      "n": 2898,
+      "ppm": 1242.167
+    },
+    {
+      "month": "2023-04",
+      "n": 3103,
+      "ppm": 1217.203
+    },
+    {
+      "month": "2023-05",
+      "n": 3248,
+      "ppm": 1273.575
+    },
+    {
+      "month": "2023-06",
+      "n": 3693,
+      "ppm": 1282.051
+    },
+    {
+      "month": "2023-07",
+      "n": 3519,
+      "ppm": 1274.905
+    },
+    {
+      "month": "2023-08",
+      "n": 3681,
+      "ppm": 1296.558
+    },
+    {
+      "month": "2023-09",
+      "n": 3309,
+      "ppm": 1258.812
+    },
+    {
+      "month": "2023-10",
+      "n": 2231,
+      "ppm": 1160.175
+    },
+    {
+      "month": "2023-11",
+      "n": 1737,
+      "ppm": 1172.074
+    },
+    {
+      "month": "2023-12",
+      "n": 1703,
+      "ppm": 1203.704
+    },
+    {
+      "month": "2024-01",
+      "n": 2483,
+      "ppm": 1208.535
+    },
+    {
+      "month": "2024-02",
+      "n": 2516,
+      "ppm": 1224.511
+    },
+    {
+      "month": "2024-03",
+      "n": 4189,
+      "ppm": 1256.443
+    },
+    {
+      "month": "2024-04",
+      "n": 4393,
+      "ppm": 1303.694
+    },
+    {
+      "month": "2024-05",
+      "n": 5025,
+      "ppm": 1354.216
+    },
+    {
+      "month": "2024-06",
+      "n": 7507,
+      "ppm": 1423.864
+    },
+    {
+      "month": "2024-07",
+      "n": 8705,
+      "ppm": 1389.728
+    },
+    {
+      "month": "2024-08",
+      "n": 6225,
+      "ppm": 1318.112
+    },
+    {
+      "month": "2024-09",
+      "n": 2994,
+      "ppm": 1275.371
+    },
+    {
+      "month": "2024-10",
+      "n": 3650,
+      "ppm": 1285.484
+    },
+    {
+      "month": "2024-11",
+      "n": 3225,
+      "ppm": 1353.578
+    },
+    {
+      "month": "2024-12",
+      "n": 3009,
+      "ppm": 1325.663
+    },
+    {
+      "month": "2025-01",
+      "n": 3272,
+      "ppm": 1413.059
+    },
+    {
+      "month": "2025-02",
+      "n": 6251,
+      "ppm": 1584.39
+    },
+    {
+      "month": "2025-03",
+      "n": 9683,
+      "ppm": 1560.404
+    },
+    {
+      "month": "2025-04",
+      "n": 5022,
+      "ppm": 1301.286
+    },
+    {
+      "month": "2025-05",
+      "n": 7295,
+      "ppm": 1409.797
+    },
+    {
+      "month": "2025-06",
+      "n": 11149,
+      "ppm": 1450.0
+    },
+    {
+      "month": "2025-07",
+      "n": 4027,
+      "ppm": 1323.061
+    },
+    {
+      "month": "2025-08",
+      "n": 4178,
+      "ppm": 1286.44
+    },
+    {
+      "month": "2025-09",
+      "n": 8577,
+      "ppm": 1458.382
+    },
+    {
+      "month": "2025-10",
+      "n": 8442,
+      "ppm": 1424.165
+    },
+    {
+      "month": "2025-11",
+      "n": 3318,
+      "ppm": 1356.866
+    },
+    {
+      "month": "2025-12",
+      "n": 4563,
+      "ppm": 1268.187
+    },
+    {
+      "month": "2026-01",
+      "n": 5263,
+      "ppm": 1282.504
+    },
+    {
+      "month": "2026-02",
+      "n": 5723,
+      "ppm": 1235.436
+    },
+    {
+      "month": "2026-03",
+      "n": 5413,
+      "ppm": 1193.855
+    },
+    {
+      "month": "2026-04",
+      "n": 8571,
+      "ppm": 1312.217
+    },
+    {
+      "month": "2026-05",
+      "n": 8663,
+      "ppm": 1375.358
+    },
+    {
+      "month": "2026-06",
+      "n": 5285,
+      "ppm": 1318.112
+    },
+    {
+      "month": "2026-07",
+      "n": 5526,
+      "ppm": 1341.558
+    },
+    {
+      "month": "2026-08",
+      "n": 3556,
+      "ppm": 1294.879
+    },
+    {
+      "month": "2026-09",
+      "n": 3249,
+      "ppm": 1324.896
+    }
+  ],
+  "counts": {
+    "raw": 371738,
+    "in_scope": 360214,
+    "uncancelled": 343127,
+    "gu": 25
+  },
+  "rq1": {
+    "eligible": 343127,
+    "matched": 178391,
+    "near": 92037,
+    "far": 86354
+  },
+  "sensitivity": {
+    "450m": {
+      "pct": 6.685029,
+      "lo": 3.46161,
+      "hi": 10.008876,
+      "n": 178391
+    },
+    "500m": {
+      "pct": 9.204862,
+      "lo": 6.00209,
+      "hi": 12.504404,
+      "n": 178391
+    },
+    "550m": {
+      "pct": 10.717161,
+      "lo": 7.407757,
+      "hi": 14.128532,
+      "n": 178391
+    },
+    "500m_exclude_450_to_550": {
+      "pct": 10.158192,
+      "lo": 6.555816,
+      "hi": 13.882355,
+      "n": 151769
+    }
+  },
+  "rq2": {
+    "n": 52988,
+    "cancelled": 1197,
+    "top_n": 2650,
+    "top_c": 67,
+    "price_n": 51249,
+    "over_final": 7318,
+    "cancel_comparison": {
+      "n": 1197,
+      "ref_n": 49850,
+      "median": -0.5607664747,
+      "ref_median": 0.9542019504999999,
+      "diff": -1.5149684252,
+      "lo": -2.003511393455,
+      "hi": -0.7536388624225002,
+      "p": 4.747532972107805e-09,
+      "r": -0.025917925617211644,
+      "bootstrap_valid": 1000
+    },
+    "direct_comparison": {
+      "n": 1941,
+      "ref_n": 49850,
+      "median": -6.844872208,
+      "ref_median": 0.9542019504999999,
+      "diff": -7.7990741585,
+      "lo": -12.5709472795475,
+      "hi": -5.261284929045,
+      "p": 1.781641697449252e-220,
+      "r": -0.13927494392974227,
+      "bootstrap_valid": 1000
+    }
+  },
+  "boundaryAudit": {
+    "trades_sha256": "a961f46ea9e6389c17acb6da92db34e86e4abd14b09ab0e6fce85e4ab0241c47",
+    "populations": {
+      "test": {
+        "n": 51249,
+        "baseline_original_float_over_n": 5943,
+        "baseline_original_float_hit_n": 33943,
+        "baseline_fraction_hit_n": 33955,
+        "baseline_fraction_over_n": 5933,
+        "exact_upper_ties": 11,
+        "exact_lower_ties": 30,
+        "baseline_exported_unit_over_n": 5939,
+        "selected_model_over_n": 7318
+      },
+      "validation": {
+        "n": 75777,
+        "baseline_original_float_over_n": 7639,
+        "baseline_original_float_hit_n": 55678,
+        "baseline_fraction_hit_n": 55682,
+        "baseline_fraction_over_n": 7636,
+        "exact_upper_ties": 3,
+        "exact_lower_ties": 26,
+        "baseline_exported_unit_over_n": 7639,
+        "selected_model_over_n": 6315
+      },
+      "selection": {
+        "n": 71590,
+        "baseline_original_float_over_n": 7165,
+        "baseline_original_float_hit_n": 52764,
+        "baseline_fraction_hit_n": 52767,
+        "baseline_fraction_over_n": 7162,
+        "exact_upper_ties": 3,
+        "exact_lower_ties": 24,
+        "baseline_exported_unit_over_n": 7165,
+        "selected_model_over_n": 5910
+      }
+    }
+  },
+  "rq3": {
+    "2025Q1": 12.731579,
+    "2025Q2": 12.824553,
+    "2025Q3": 13.067131,
+    "2025Q4": 13.690155
+  },
+  "review": {
+    "all": {
+      "n": 50,
+      "median_residual": 127.1363,
+      "median_actual": 22.8,
+      "median_prediction": 8.9542,
+      "no_history": 49,
+      "above_interval": 49
+    },
+    "0": {
+      "n": 10,
+      "median_residual": 191.7876,
+      "median_actual": 28.9,
+      "median_prediction": 10.8186,
+      "no_history": 10,
+      "above_interval": 10
+    },
+    "1": {
+      "n": 10,
+      "median_residual": 140.7051,
+      "median_actual": 20.3,
+      "median_prediction": 8.4841,
+      "no_history": 10,
+      "above_interval": 9
+    },
+    "2": {
+      "n": 10,
+      "median_residual": 127.1363,
+      "median_actual": 20.575,
+      "median_prediction": 8.9009,
+      "no_history": 10,
+      "above_interval": 10
+    },
+    "3": {
+      "n": 10,
+      "median_residual": 118.7815,
+      "median_actual": 17.05,
+      "median_prediction": 7.8218,
+      "no_history": 10,
+      "above_interval": 10
+    },
+    "4": {
+      "n": 10,
+      "median_residual": 114.1989,
+      "median_actual": 26.985,
+      "median_prediction": 12.6137,
+      "no_history": 9,
+      "above_interval": 10
+    }
+  }
+}

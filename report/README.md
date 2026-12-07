@@ -1,0 +1,25 @@
+# HTML 보고서 수정과 재생성
+
+발표와 팀 토론에는 [공개 보고서](https://junghyun9108.github.io/seoul-apartment-avm/)를 사용한다. 페이지 하단의 HTML 다운로드로 저장하면 인터넷 연결 없이 필터와 그래프를 쓸 수 있다.
+
+## 보고서만 다시 만들기
+
+저장소 최상위에서 다음 명령을 실행한다. Python 3.10 이상에서 표준 라이브러리만 사용한다.
+
+```sh
+python report/build_report.py --output docs/index.html
+```
+
+- `template.html`에서 한국어 설명, 화면 배치와 필터 동작을 편집한다.
+- `snapshot.json`에는 모델·기간·자치구·거리 기준별 집계와 10건 단위 고가 후보 집계가 들어 있다. 기간을 바꾸면 해당 기간의 표본 수와 지표가 함께 바뀐다.
+- `docs/index.html`은 HTML·스타일·스크립트·집계를 모두 포함한다. 별도 서버나 패키지 설치 없이 파일을 열 수 있다.
+
+## 분석을 다시 실행한 후 갱신하기
+
+아래 명령은 `project`의 분석 결과에서 스냅샷과 보고서를 함께 생성한다. 새 원자료를 분석했다면 [분석 재현 순서](../README.md)에 따라 모형 평가와 10% 경계 검산을 먼저 마친다. 표본 기간이나 모델이 바뀌면 보고서의 해석 문장도 새 결과에 맞춰 검토한다.
+
+```sh
+python report/build_report.py --project project --output docs/index.html
+```
+
+GitHub Pages는 `main` 브랜치의 `docs/`를 게시한다. 수정한 원본과 생성된 HTML을 함께 커밋하면 공개 페이지에도 반영된다.

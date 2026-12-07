@@ -1,0 +1,66 @@
+{
+  "checked": 50,
+  "verified_source_fields_per_row": 10,
+  "verified_top50_ranking": true,
+  "actual_gt_interval_upper_rows": 49,
+  "direct_rows": 3,
+  "public_cancelled_as_of_snapshot": 3,
+  "cancelled_by_day60": 2,
+  "cancelled_later_than60": 1,
+  "missing_comparable_6m": 49,
+  "missing_6m_but_has_last_30d_in_hindsight": 25,
+  "distinct_complex_identities": 28,
+  "complexes_with_two_or_more_flags": 8,
+  "rows_at_these_complexes": 30,
+  "substantive_human_judgment": "UNVERIFIED",
+  "rank_groups": {
+    "all": {
+      "n": 50,
+      "median_residual": 127.1363,
+      "median_actual": 22.8,
+      "median_prediction": 8.9542,
+      "no_history": 49,
+      "above_interval": 49
+    },
+    "0": {
+      "n": 10,
+      "median_residual": 191.7876,
+      "median_actual": 28.9,
+      "median_prediction": 10.8186,
+      "no_history": 10,
+      "above_interval": 10
+    },
+    "1": {
+      "n": 10,
+      "median_residual": 140.7051,
+      "median_actual": 20.3,
+      "median_prediction": 8.4841,
+      "no_history": 10,
+      "above_interval": 9
+    },
+    "2": {
+      "n": 10,
+      "median_residual": 127.1363,
+      "median_actual": 20.575,
+      "median_prediction": 8.9009,
+      "no_history": 10,
+      "above_interval": 10
+    },
+    "3": {
+      "n": 10,
+      "median_residual": 118.7815,
+      "median_actual": 17.05,
+      "median_prediction": 7.8218,
+      "no_history": 10,
+      "above_interval": 10
+    },
+    "4": {
+      "n": 10,
+      "median_residual": 114.1989,
+      "median_actual": 26.985,
+      "median_prediction": 12.6137,
+      "no_history": 9,
+      "above_interval": 10
+    }
+  }
+}

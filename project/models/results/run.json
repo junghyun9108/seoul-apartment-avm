@@ -1,0 +1,30 @@
+{
+  "source_filename": "trades.csv.gz",
+  "source_sha256": "a961f46ea9e6389c17acb6da92db34e86e4abd14b09ab0e6fce85e4ab0241c47",
+  "quality": {
+    "input": 371738,
+    "missing_price_date_or_location": 0,
+    "outside_period": 0,
+    "area_below_20sqm": 11524,
+    "amount_below_5000_manwon": 0,
+    "eligible": 360214
+  },
+  "stage": {
+    "validation_training": 213421,
+    "final_training": 287705,
+    "validation_candidates_including_cancelled": 81996,
+    "test_candidates_including_cancelled": 52988
+  },
+  "period": {
+    "start": "2020-01-01",
+    "validation": "2025-01-01",
+    "test": "2026-01-01",
+    "stop": "2026-09-30"
+  },
+  "versions": {
+    "sklearn": "1.8.0",
+    "pandas": "3.0.1",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1"
+  }
+}
