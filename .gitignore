@@ -10,6 +10,9 @@ node_modules/
 project/**/work/
 project/**/raw/
 project/**/*.gz
+!project/trades/trades.csv.gz
+!project/geo/trade_geo.csv.gz
+!project/models/results/predictions.csv.gz
 project/macro/base-rate.html
 project/geo/complexes.csv
 project/geo/review_validation.csv
