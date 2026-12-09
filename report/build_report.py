@@ -1,4 +1,4 @@
-"""Build a self-contained Korean HTML report from a reviewed, aggregate-only snapshot."""
+"""Build the offline Korean report from model summaries and transaction-level SHAP results."""
 import argparse
 import csv
 import json
@@ -123,7 +123,12 @@ def main():
     payload=json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False).replace("<","\\u003c")
     template=(HERE/"template.html").read_text(encoding="utf-8")
     assert template.count("__REVIEWED_DATA__")==1
+    from extension import market_explorer, result_sections, trade_explorer
+    result_project = args.project or HERE.parent / "project"
     fields = initial_view(data)
+    fields["extension-results"] = result_sections()
+    fields["market-explorer"] = market_explorer(result_project)
+    fields["trade-explorer"] = trade_explorer(result_project)
     fields["data-tables"] = render_data_tables(data)
     markup = re.sub(r"\{\{([a-z][a-z0-9-]*)\}\}", lambda match: fields[match[1]], template)
     args.output.parent.mkdir(parents=True,exist_ok=True)

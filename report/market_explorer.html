@@ -1,0 +1,25 @@
+<article class="panel" id="district-forecast">
+<div class="panelHead"><div><h3>우리 구의 월별 예측과 실제 가격</h3><p class="sub">가격은 해당 월에 거래된 아파트의 ㎡당 중위 단가입니다.</p></div>
+<div class="controls" hidden><label>계약월<select id="forecast-month"></select></label><label>자치구<select id="forecast-gu"></select></label></div></div>
+<div class="readouts" aria-live="polite"><dl><dt>SARIMA 예측</dt><dd id="forecast-model">—</dd></dl><dl><dt>최근 관측값 유지</dt><dd id="forecast-naive">—</dd></dl><dl><dt>실제 거래 중위값</dt><dd id="forecast-actual">—</dd></dl></div><p class="note" id="forecast-sample">월별 비교의 전체 성과는 위 표에서 확인할 수 있습니다.</p></article>
+<script id="market-extension" type="application/json">@@DATA@@</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const [market,news]=JSON.parse(document.getElementById('market-extension').textContent);
+  const get=id=>document.getElementById(id), month=get('forecast-month'), gu=get('forecast-gu');
+  const months=Object.keys(market).sort().reverse();
+  for(const m of months) month.add(new Option(m,m));
+  for(const district of Object.keys(market[months[0]]).sort()) gu.add(new Option(district,district));
+  function update(){
+    const m=month.value,[model,naive,actual,n,last,method]=market[m][gu.value];
+    for(const [id,val] of [['model',model],['naive',naive],['actual',actual]]){
+      get('forecast-'+id).textContent=val===null?'자료 없음':val.toLocaleString('ko-KR')+'만원';
+    }
+    const text=method==='warmup_naive'?' 학습 기간이 짧아 최근 관측값을 예측값으로 썼습니다.':'';
+    const sample=news[m]; const newsText=sample?' 서울 전체 뉴스 표본은 '+sample[0]+' 발행 '+sample[1]+'건입니다.':'';
+    get('forecast-sample').textContent=m+' '+gu.value+' · 미해제 거래 '+n.toLocaleString('ko-KR')+'건.'+(method==='no_history'?' 이 시점에는 충분히 오래된 거래 기록이 없습니다.':' 예측에 사용할 수 있는 계약월은 '+last+'까지입니다.')+text+newsText;
+  }
+  month.addEventListener('change',update); gu.addEventListener('change',update);
+  month.closest('.controls').hidden=false; update();
+},{once:true});
+</script>

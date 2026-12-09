@@ -1,0 +1,109 @@
+{
+  "stages": {
+    "stress_2022H2": {
+      "training": 125358,
+      "evaluation": 3380,
+      "last_training_contract": "2022-05-31",
+      "warmup_train_no_forecast": 18788,
+      "evaluation_no_forecast": 0
+    },
+    "validation_2025": {
+      "training": 213421,
+      "evaluation": 75777,
+      "last_training_contract": "2024-12-01",
+      "warmup_train_no_forecast": 18788,
+      "evaluation_no_forecast": 0
+    },
+    "test_2026": {
+      "training": 287705,
+      "evaluation": 51249,
+      "last_training_contract": "2025-12-01",
+      "warmup_train_no_forecast": 18788,
+      "evaluation_no_forecast": 0
+    }
+  },
+  "specifications": {
+    "basic": [
+      "area",
+      "floor",
+      "age",
+      "gu",
+      "dong_key"
+    ],
+    "history_cluster": [
+      "area",
+      "floor",
+      "age",
+      "gu",
+      "dong_key",
+      "history_n",
+      "complex_n",
+      "log_baseline",
+      "log_dong",
+      "log_gu",
+      "month_index",
+      "cluster"
+    ],
+    "rates": [
+      "area",
+      "floor",
+      "age",
+      "gu",
+      "dong_key",
+      "history_n",
+      "complex_n",
+      "log_baseline",
+      "log_dong",
+      "log_gu",
+      "month_index",
+      "cluster",
+      "policy_rate_lag1",
+      "mortgage_rate_asof"
+    ],
+    "sarima": [
+      "area",
+      "floor",
+      "age",
+      "gu",
+      "dong_key",
+      "history_n",
+      "complex_n",
+      "log_baseline",
+      "log_dong",
+      "log_gu",
+      "month_index",
+      "cluster",
+      "policy_rate_lag1",
+      "mortgage_rate_asof",
+      "log_district_forecast"
+    ],
+    "news": [
+      "area",
+      "floor",
+      "age",
+      "gu",
+      "dong_key",
+      "history_n",
+      "complex_n",
+      "log_baseline",
+      "log_dong",
+      "log_gu",
+      "month_index",
+      "cluster",
+      "policy_rate_lag1",
+      "mortgage_rate_asof",
+      "log_district_forecast",
+      "news_count_lag1",
+      "news_topic_1_lag1",
+      "news_topic_2_lag1",
+      "news_topic_3_lag1",
+      "news_topic_4_lag1",
+      "news_missing_lag1"
+    ]
+  },
+  "boost_leaf_nodes": 15,
+  "trade_sha256": "a961f46ea9e6389c17acb6da92db34e86e4abd14b09ab0e6fce85e4ab0241c47",
+  "news_sha256": "0b19300bd557efc6325f0aea8df966cc20b29461dc4f0e83a63ee476dc3e1cbe",
+  "district_forecasts_sha256": "44ab0f474411c5604f5d8c4f7fe1fc3084947f9fa1a48f36a4c3d47c61be20b7",
+  "mortgage_sha256": "b83642ff290cba05ee5ad6ed62c4fed48f90fb5f9b562cd97b298c365d23be7c"
+}

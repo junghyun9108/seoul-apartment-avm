@@ -1,0 +1,26 @@
+{
+  "date_kst": "2026-12-10",
+  "annotator": "OpenAI Codex, GPT-6-based interactive language model; model version finer than family and sampling parameters are not exposed in this interface.",
+  "method": "One model read all 200 complete Korean headlines ordered by the fixed sample ID manifest, in two batches of 100. Headlines were linked from the local RSS snapshots using the SHA256 hash of the Google RSS GUID. All decisions were made from titles before seeing item-level lexicon scores, word tokens, prices or outcomes. The annotator previously knew corpus summaries and the lexicon definition. Judgments are single-pass, title-only and retrospective.",
+  "rubric": {
+    "상승": "Headline indicates rising, rebounding or expected to rise Seoul apartment resale prices, including a stated price milestone or recovery. Slower but positive growth remains upward.",
+    "하락": "Headline indicates declining Seoul apartment resale prices or a resale discount relative to an earlier price.",
+    "혼합": "Opposite resale-price directions across Seoul locations or periods are both indicated in the title.",
+    "중립": "Flat, direction indeterminate, or mainly non-price topics. Lease/deposit, pre-sale, asking inventory, land, official assessed price, mortgage rules, volume, standalone price quotes, unrelated events or unresolved questions do not by themselves establish a resale price direction."
+  },
+  "input": "Only the headline text and sequence number were shown to the annotator. There was no API batch transcript or random seed for language-model decoding.",
+  "sample_sha256": "22d3c43afbd4f24cac5356a62d2b37c882e6616bdf65fdb76a4746a3cc109de8",
+  "label_file_sha256": "7b5f01195e7838fd1c23d0fc2a7720bfd9556b5a3053a9de7f4a9ed3785f5ef3",
+  "classes": {
+    "중립": 154,
+    "상승": 38,
+    "혼합": 6,
+    "하락": 2
+  },
+  "n": 200,
+  "matched_ids": 200,
+  "human_a_n": 0,
+  "human_b_n": 0,
+  "human_agreement_status": "UNVERIFIED",
+  "fed_to_price_model": false
+}

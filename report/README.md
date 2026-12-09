@@ -4,9 +4,10 @@
 
 ## 보고서만 다시 만들기
 
-저장소 최상위에서 다음 명령을 실행한다. Python 3.10 이상에서 표준 라이브러리만 사용한다.
+저장소 최상위에서 다음 명령을 실행한다. Python 3.10 이상에서 표준 라이브러리만 사용한다. 저장소에 포함된 뉴스·시계열 집계와 거래별 SHAP·예측 CSV가 필요하다.
 
 ```sh
+python report/extension_content.py
 python report/build_report.py --output docs/index.html
 ```
 

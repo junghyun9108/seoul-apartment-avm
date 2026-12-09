@@ -1,0 +1,11 @@
+{
+  "source": "서울특별시 보도자료 OA-22195",
+  "source_url": "https://data.seoul.go.kr/dataList/OA-22195/S/1/datasetView.do",
+  "retrieved_kst": "2026-12-10",
+  "source_sha256": "e90eff36e15819eba67bb99164530152d485794c5dc70fae53288efd8aa12ca8",
+  "rows": 51107,
+  "source_min": "2012-04-10",
+  "source_max": "2026-12-09",
+  "matched_81_months": 171,
+  "zero_months": 17
+}

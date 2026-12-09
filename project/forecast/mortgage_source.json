@@ -1,0 +1,398 @@
+{
+  "name": "한국은행 ECOS 예금은행 대출금리(신규취급액 기준) 주택담보대출",
+  "table": "121Y006",
+  "item": "BECBLA0302",
+  "unit": "연리%",
+  "retrieved_utc": "2026-12-09T15:26:19.696503+00:00",
+  "missing_calendar": [],
+  "sources": [
+    {
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y006/M/201906/202003/BECBLA0302",
+      "sha256": "7b6165d0293cf86b3013b5f7439e744fcc6c6dbc1266cc137694ea669aa743d2"
+    },
+    {
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y006/M/202004/202101/BECBLA0302",
+      "sha256": "19a6da2b05eb9fe52b4e032902febc71823e97e39e77035c3c2dd32d5508c281"
+    },
+    {
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y006/M/202102/202111/BECBLA0302",
+      "sha256": "1d3d72d138bd8ea551d0c332d12ca888717b6e160d56ed79623c4c606825c145"
+    },
+    {
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y006/M/202112/202209/BECBLA0302",
+      "sha256": "2e9599aafb93646c1b00ef9d19845d9da9c685a734bc1d81b41bd855da503a0d"
+    },
+    {
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y006/M/202210/202307/BECBLA0302",
+      "sha256": "34670717a3522ec40c35d63abbb4bdd1c030bf7c42a71b45bbeb12e5c7eecb67"
+    },
+    {
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y006/M/202308/202405/BECBLA0302",
+      "sha256": "a0ec555c26f3ecf70a84fe4808df2fdbc12d8206948a381ad89ae3fb1be8605e"
+    },
+    {
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y006/M/202406/202503/BECBLA0302",
+      "sha256": "9abf8850d1c3cfe3d0461c1e5a9b82df5ea00b8a7b761d1ff24bf6044d00707c"
+    },
+    {
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y006/M/202504/202601/BECBLA0302",
+      "sha256": "9e7299dbb263e50df8f94763467129e868e4a1c8557cb76aa2592ce843b9bb99"
+    },
+    {
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y006/M/202602/202609/BECBLA0302",
+      "sha256": "c8325e116e29827a1c17db992827d13d86a0998a6c8ac962076ed7c3a286ad0e"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2019-07&menuNo=200775",
+      "sha256": "fddb2065125c572553ae274ef906ba854d9a9a4ce59486a4995b74d74b64ca45"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2019-08&menuNo=200775",
+      "sha256": "6d2d235eb8786096b4378526fc2246ffcaebad788e413aea8eb065d15440de92"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2019-09&menuNo=200775",
+      "sha256": "b8b09ea41f0069c9f2141f8f4c0e50fa6625bc40fefe6227f1c8a5b8e47d612a"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2019-10&menuNo=200775",
+      "sha256": "98515dac439f585b61b94a01d31e03aec12e56ef0bb31654cb86e52c379f9545"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2019-11&menuNo=200775",
+      "sha256": "6248d857b9f3de8ed307d1cf175a2de2fee2b352c9bd1b2fa40a315510f719e6"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2019-12&menuNo=200775",
+      "sha256": "e007ac4cabf79d80d436e2ef8769b5d9c4d3a5060159b12a4fe4411f619143e7"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-01&menuNo=200775",
+      "sha256": "ccf6bddc05f804249e9416a7b5f257139421a3884e16afb76d95771177d633cf"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-02&menuNo=200775",
+      "sha256": "f8f067d5666c6727c661dc7ea32e84200c09d9f5852141d5997d5e88cc7c02c9"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-03&menuNo=200775",
+      "sha256": "9a1c8192215dcbe9271e51c1b01892bd95741bfdcba5bd718d32b33af8872c7d"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-04&menuNo=200775",
+      "sha256": "e988a4e2946f2c290942c3f1ed57308b321b21c3931d3c48849a074d0b4364bc"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-05&menuNo=200775",
+      "sha256": "c2b2d612b458465a62ed5fc266fa4e34b89ff69ff1419c9783e2bcd7f02efac8"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-06&menuNo=200775",
+      "sha256": "56c625f7a73d67e2829d4f3d35637774a68bb41e456102512402181385518ccf"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-07&menuNo=200775",
+      "sha256": "6ccac70ee9b1bd438364a29c79fce85e9745595983cf3c7c66502337f82c46e3"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-08&menuNo=200775",
+      "sha256": "07db9fd2c2631f53722ec61ffe675cd944e47fedb0a85b9a5387bb6e25842871"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-09&menuNo=200775",
+      "sha256": "e326fca88835dde1a5d91897dfdc4d3a283e2e495a301fa15167e8a5425b59b8"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-10&menuNo=200775",
+      "sha256": "d20745893c2961aa6ecb5edde332f9105f76727b020951ccdbad8b6d6370134f"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-11&menuNo=200775",
+      "sha256": "d0f762f0be636fbe8d28a0a2494b00cc8f880f970bef0ede8fce388badf213c6"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2020-12&menuNo=200775",
+      "sha256": "8a2f41d8c754d355c4203d3ab93148e1228946a8545d29e4e9a4e2885aff1f5c"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-01&menuNo=200775",
+      "sha256": "a59997a8cec7b5bde9bc615bcc9be3f911da1b0e8a0970bcafbcc447cb368658"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-02&menuNo=200775",
+      "sha256": "95d71873b8d7263a073a5f53b7735fc1d065f12affd9cb35f435f7e2be02b6e0"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-03&menuNo=200775",
+      "sha256": "a17b049324dde23967a520f792251870b8322989f479527e0bf048af6aa8c06e"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-04&menuNo=200775",
+      "sha256": "800ba9c57d92b05bce08673c5dfcadb2e040e48925bc05c359dd66b432c9b5e9"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-05&menuNo=200775",
+      "sha256": "15875e46f3f19e06d29244dc621e6e7442e99847a28bf143a32607f7a0d43e9c"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-06&menuNo=200775",
+      "sha256": "ad5f0247853fff69032be44407b0fa69e0e0428e58ebbe6ad21f48145acb9397"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-07&menuNo=200775",
+      "sha256": "e7de941b4aa75eeeba638e7dda3ee6313a891802943a1cdfc37c1af94ce921a4"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-08&menuNo=200775",
+      "sha256": "f883ecc13d7a3f41f5b5b7a49a9e2dc4cca92b18617540b05da98c8486c92cff"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-09&menuNo=200775",
+      "sha256": "ea027ad494aefbbe5e3eff3b53d2c1fb74e24f3a476d110effa54d816b3e3cce"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-10&menuNo=200775",
+      "sha256": "c2804eac45ec05a96f4840df7dc1f18032bfe0b00f04e1a24cb4bf3691fea22d"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-11&menuNo=200775",
+      "sha256": "90759022bdc5f4fd7abfba19c076f81e3f0ba89507aadc2f06b56426ae385ef5"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2021-12&menuNo=200775",
+      "sha256": "7cafb36437ed4ebc5f7cfb1cbcd8f39d498126a77b0e660c8485efb333fefc20"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-01&menuNo=200775",
+      "sha256": "039e5a56ad1e7d96bcdfc2cad7af6811228ece790978c35ef4e402fe5bd81d29"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-02&menuNo=200775",
+      "sha256": "efd360eb81fc8ef0a2c0a7afa1563c5e0e2fb1b1630a486b8ca7addbcf0048b0"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-03&menuNo=200775",
+      "sha256": "4b58c2b53f2b99ccc926c5eb98afdf6731ff0dcc75cf8ba77c68c0c4ffd1cd25"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-04&menuNo=200775",
+      "sha256": "940486db818a37d7b2d661cadf43094ef9373d1cddbee0135ad8f66c61e36771"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-05&menuNo=200775",
+      "sha256": "74bbdc9631ed63ce5da3e416bea9ff9f6153149480030849c29cd6a57942323d"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-06&menuNo=200775",
+      "sha256": "868fb150a0d3b11e3671b06b143e0ed26539c2198f8fb63c30e4225920adffe8"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-07&menuNo=200775",
+      "sha256": "2c6b371dd7b3e4a4f591e5da766346d2777c2b8ad4f65faab4ba97121f57cb12"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-08&menuNo=200775",
+      "sha256": "83b7d73bf0f0ce65dba68f060f906de485765e5cb474eb2e662985bc8c5001f9"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-09&menuNo=200775",
+      "sha256": "dcb0e311fa41d3098c04d9c29483ab69589464e366810ec6a31778599896e05a"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-10&menuNo=200775",
+      "sha256": "44458edca2e0731e61c516cd9b69aa1f09bf2c8bedc4bda99a515cc7be734c3d"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-11&menuNo=200775",
+      "sha256": "cec5fbbac8d83b28b57d20775a976f20b48893ce555e2586d1f9b5eaaf092e67"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2022-12&menuNo=200775",
+      "sha256": "d6315a3146ccab1d1f87885f6dcf783ee64c37e2fd9aeff3d2c32e9c7a673dfc"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-01&menuNo=200775",
+      "sha256": "cb36ff3ecd36821831559289b5d7612bd4df72385f10e772500da1af476fe7c2"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-02&menuNo=200775",
+      "sha256": "2e3d5eeb282900459867654bacf227583c3ee0e610b91df7b09c150cbf37363a"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-03&menuNo=200775",
+      "sha256": "a3a4c1eb325c1f627caee2c0eb544ee0dc252352c81df57d6eece59fbc951248"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-04&menuNo=200775",
+      "sha256": "ac20f1080cd4a4ad9dd66942ee8258b008271039d095554d77fc191613613196"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-05&menuNo=200775",
+      "sha256": "cc6043dcea2113e06c4d0accef4d1d07439bb4a56eda00732a3304edd4585d0e"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-06&menuNo=200775",
+      "sha256": "6c23a395aa837ecf2436897be6f0497c671ea441f94cde506257b1105c6a15d8"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-07&menuNo=200775",
+      "sha256": "bd00e7183f819c3a4457f60c413185386165ec4976ec96f1b60a6bdfe15b6b37"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-08&menuNo=200775",
+      "sha256": "26b1dc3e653a8ce7f0f1b0e0824cec3744e0d7838a2a73af50af052c33786ade"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-09&menuNo=200775",
+      "sha256": "1677751bcdb25a6e8d4b377d42c9a19652186e9e2b2b69a8a9b11a6509993ba9"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-10&menuNo=200775",
+      "sha256": "97e35285f5f79bed9571c841a78f5c58ab911fd15862d90b9e66ee4977ac7d8f"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-11&menuNo=200775",
+      "sha256": "8efdbac8cf5173d3c8292992f8a677bf27eded370a23e0c25671f41497b72a38"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2023-12&menuNo=200775",
+      "sha256": "e0d7ff3eac5c984dd7ee4d8a406b7b4cfe0c2f22c1c36e9c6925b0cc8b16c268"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-01&menuNo=200775",
+      "sha256": "c722691f01111b8d53c1c3a877f7f7182d8f69d16a7ab5c9947ccc334ae498eb"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-02&menuNo=200775",
+      "sha256": "957f036bd097c17084f8870d7b8f7e30428e1d6803376a2799b1865b17907fba"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-03&menuNo=200775",
+      "sha256": "f836acec5559aef35fd8fbef1574af114b62dc9290aa0d7db0e5129759d392e5"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-04&menuNo=200775",
+      "sha256": "3b5aad11f1501658c5abe521a1dba3c78b14b03a8d1180c0b20b9f472359af20"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-05&menuNo=200775",
+      "sha256": "6451316349aa5b345a84dc327b06450be32845895bc4c69aa51c672d3167f253"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-06&menuNo=200775",
+      "sha256": "10c24b627310886951b969df65cde60074c9a0cba56e1069437501bb8638640f"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-07&menuNo=200775",
+      "sha256": "d8fe20f452270d898fcf4bb186f27bfff744ae3b5d9e8b1c33e92b62eedd5dd7"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-08&menuNo=200775",
+      "sha256": "9a88843bf1278e1db9f77e75eb80aaf0a425485356d93eb5c4fddaee2476e4d4"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-09&menuNo=200775",
+      "sha256": "01d5a57fd6248c7943a57a3c802ea8ab1c34fea9ce219819a5ad83cd49413136"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-10&menuNo=200775",
+      "sha256": "f2b86074cc4c2feeded6503a7ff50d2ea8cd9c4e705f5f8d23225db2c788f4d5"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-11&menuNo=200775",
+      "sha256": "ecf5a5c841f81ee38175e8e81951af9fc8c90ff15ca587efd60457641fd026e3"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2024-12&menuNo=200775",
+      "sha256": "c2f2b1120516cfb81ef70f575b22c0a24bff0087460bf238ee843348bd4a4cb3"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-01&menuNo=200775",
+      "sha256": "ce5104b2466705ead758e9b5d1b95cfe36e2c546b128dd5b4a7e43bfc3b1d2b5"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-02&menuNo=200775",
+      "sha256": "8daa09f30c8afb0e9e9482e64a5dfba92fc287565b861597a4eb85a781ee62d6"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-03&menuNo=200775",
+      "sha256": "bef5c9f9deb0f81cb2fb0542b2b693150cceaf8253cbaa33a8fb0aea85fd283e"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-04&menuNo=200775",
+      "sha256": "5b1f5d2675696e638bb1b2c2600803782b4571072d710dc42adf43b7c06504e6"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-05&menuNo=200775",
+      "sha256": "2e9d952468efa95b175afcb2f6819156c7c92df7dd2ebf7d645fd60ebf48b361"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-06&menuNo=200775",
+      "sha256": "6bd5acce9b5a6379f00978b8b8d95d0ee4385fb66a346a2a446b6d3a8cb37499"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-07&menuNo=200775",
+      "sha256": "27ed20aaa2cd792ad2a52ddbd84add79c9f6902dc88bcef8f03631df31fa97c6"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-08&menuNo=200775",
+      "sha256": "e06381a0504715c5ecf3dacb56ed453e069fa1625fbf835d004260a2a39ae8a2"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-09&menuNo=200775",
+      "sha256": "e98c56c93f1d029e75957ad469ca0bbbeb2012b2495ec11aa683bc94a6094b87"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-10&menuNo=200775",
+      "sha256": "c937515aef53f0d49fbd2a9764dbe91d9dbe036bced39f681bc38279e0dc8315"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-11&menuNo=200775",
+      "sha256": "6e596ea057dc3854cc1908b31eae631a550c96fe69e2867c4d896a4125041936"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2025-12&menuNo=200775",
+      "sha256": "a760f59da0444078cc84ce56fb2b06962e34acbda26884eefedced43f1da1d68"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-01&menuNo=200775",
+      "sha256": "b248f12e691ba08ae32976a93dc82eedb63373bc46fb9ef9b578e529c9d227e2"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-02&menuNo=200775",
+      "sha256": "e5b33cd7c5e35fe1baa15195c7dc610b783fec65daf4fc3c61e729db4268cace"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-03&menuNo=200775",
+      "sha256": "60b6b4abe8af29b301b6f34ef97d758d623192ce40403fb72203b53c0c1ca0a4"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-04&menuNo=200775",
+      "sha256": "8fa893fa14aa71a2a6d1423ca66e09fa1194449599b4680e4f1235888078d8d3"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-05&menuNo=200775",
+      "sha256": "2ab8f8cbc125cbe959cf22ce429b0776cf11c36a0f13d78530d5178a158d81a5"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-06&menuNo=200775",
+      "sha256": "a94a5cfcf018116859034bd5a8dcdf1ac4799bf8334fbd777cc8d96f092ccdc9"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-07&menuNo=200775",
+      "sha256": "b55c1afc684c1e45db1013e620fa924349e965dc4851a86587f76590bc685583"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-08&menuNo=200775",
+      "sha256": "62c31ef2acc1e0be9bc941f9f426e9b93b378aca326e4bd425dfd0e40b169e96"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-09&menuNo=200775",
+      "sha256": "39aac3de29e380bbecfc1a7db078494405e569caf99548d41d9315bd6891dd1e"
+    },
+    {
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-10&menuNo=200775",
+      "sha256": "bb078ae97c3fab4de66d3fed8faabf7fc331265924dfed6ed7653473f1ea55be"
+    }
+  ]
+}

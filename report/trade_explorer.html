@@ -1,0 +1,43 @@
+<article class="panel" id="trade-card">
+<h3>거래별 예측 근거 조회</h3>
+<p>예측 자료의 거래 번호(row_id)나 원천 번호(source_row_id)로 검색할 수 있습니다. 금액은 억원, 기여도는 ㎡당 가격의 자연로그 단위입니다.</p>
+<form id="trade-form" hidden><label for="trade-key">거래 번호</label> <input id="trade-key" type="text" value="@@SAMPLE@@" autocomplete="off"> <button type="submit">조회</button></form>
+<div aria-live="polite"><h4 id="trade-name"></h4><p id="trade-meta"></p><div class="tableWrap" id="trade-result"></div><p class="note" id="trade-total"></p></div>
+<noscript>거래 번호 검색에는 자바스크립트가 필요합니다. 위 사례 표는 그대로 읽을 수 있습니다.</noscript>
+</article>
+<script type="application/json" id="trade-config">@@CONFIG@@</script>
+<script type="application/octet-stream" id="trade-bytes">@@RECORDS@@</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const get = id => document.getElementById(id);
+  const config = JSON.parse(get('trade-config').textContent);
+  const data = new DataView(Uint8Array.from(atob(get('trade-bytes').textContent), c => c.charCodeAt(0)).buffer);
+  const ids = new Map(), sources = new Map();
+  const u16 = i => data.getUint16(i,true), u32 = i => data.getUint32(i,true), f32 = i => data.getFloat32(i,true);
+  const source = i => config.prefixes[u16(i+4)] + ':' + u32(i+6);
+  for (let i=0; i<data.byteLength; i+=config.stride) { ids.set(String(u32(i)),i); sources.set(source(i),i); }
+  const signed = v => (v>=0?'+':'−')+Math.abs(v).toFixed(4);
+  const amount = v => (v/10000).toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const cell = (row,tag,value) => {const c=document.createElement(tag); c.textContent=value; row.append(c);};
+  function show() {
+    const key=get('trade-key').value.trim(), i=ids.get(key) ?? sources.get(key);
+    get('trade-result').replaceChildren();
+    if (i===undefined) {
+      get('trade-name').textContent='해당 번호의 거래를 찾을 수 없습니다.';
+      get('trade-meta').textContent='2025년 검증 또는 2026년 평가 기간의 예측 자료에서 번호를 확인해 주세요.';
+      get('trade-total').textContent=''; return;
+    }
+    const day = new Date(Date.UTC(2025,0,1)+u16(i+12)*86400000).toISOString().slice(0,10);
+    get('trade-name').textContent=config.places[u16(i+10)]+' · '+day;
+    get('trade-meta').textContent='거래 '+u32(i)+' ('+source(i)+') · 실거래 '+amount(u32(i+14))+'억원 · 예측 '+amount(f32(i+18))+'억원';
+    const table=document.createElement('table'), head=table.createTHead().insertRow(), body=table.createTBody();
+    cell(head,'th','변수'); cell(head,'th','예측에 더한 값');
+    for(let k=0;k<5;k++){const row=body.insertRow(); cell(row,'td',config.labels[data.getUint8(i+30+k)]); cell(row,'td',signed(f32(i+35+k*4)));}
+    get('trade-result').append(table);
+    get('trade-total').textContent='비교 기준 '+f32(i+22).toFixed(4)+'에 위 다섯 변수와 나머지 변수의 합('+signed(f32(i+55))+')을 더하면 예측 로그 단가 '+f32(i+26).toFixed(4)+'가 됩니다. 표에는 소수 넷째 자리까지 표시했습니다.';
+  }
+  get('trade-form').hidden=false;
+  get('trade-form').addEventListener('submit', e=>{e.preventDefault();show();});
+  show();
+},{once:true});
+</script>

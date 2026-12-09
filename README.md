@@ -1,8 +1,20 @@
 # 서울 아파트 실거래가 예측과 이상거래 후보 선별
 
-**[인터랙티브 보고서 열기](https://junghyun9108.github.io/seoul-apartment-avm/)** · [오프라인용 HTML 다운로드](https://github.com/junghyun9108/seoul-apartment-avm/releases/download/report-v3/seoul-apartment-report-v3.html)
+**[인터랙티브 보고서 열기](https://junghyun9108.github.io/seoul-apartment-avm/)** · [오프라인용 HTML 다운로드](https://github.com/junghyun9108/seoul-apartment-avm/releases/download/report-v4/seoul-apartment-report-v4.html)
 
 서울 아파트 매매 기록으로 계약 시점의 참고가격을 추정하고, 최근 비교 거래가 부족하거나 예측가격을 크게 벗어난 거래를 어떻게 해석할지 살펴본 대학원 팀프로젝트다. 공개 보고서에는 지역·기간별 집계와 연구 결과를 담았다. HTML을 내려받으면 인터넷 연결 없이 열람할 수 있다.
+
+[분석 보고서 PDF](docs/downloads/report.pdf) · [발표 자료 PPTX](docs/downloads/slides.pptx)
+
+## 뉴스·시계열 예측과 거래별 설명 (12월 10일 보완)
+
+| 분석 | 확인한 결과 |
+|---|---|
+| 전월 뉴스 | 81개월 기사 제목 3,452건에서 주제 비중과 상승·하락 표현을 집계했다. 2026년 미해제 거래 51,249건에서 기사 수·주제를 더하면 MAPE가 8.655%에서 8.701%로 높아졌다. 방향 표현까지 더한 별도 실험은 8.555%였지만 2022년 하반기에는 여섯 달 모두 악화됐다. [뉴스 수집·분석](project/news/) · [세 기간 비교](project/forecast/avm_lexicon_sensitivity.csv) |
+| 월별 시세 예측 | 25개 구의 ㎡당 중위 거래가를 월초에 예측했다. 2026년 구·월 225개의 MAPE는 SARIMA 6.56%, 최근 관측값 유지 6.57%였다. 2025년에는 최근 관측값 유지가 더 정확했다. [예측과 금리 시차 분석](project/forecast/) |
+| 거래별 SHAP | 2025년 검증과 2026년 평가 거래 134,984건의 상위 변수 다섯 개와 부호를 기록했다. HTML에서 거래 번호로 조회할 수 있다. [거래별 설명](project/explanations/) |
+
+가격 방향 표현은 사전으로 집계했다. 언어모델은 고정 표본 [200건을 별도로 판독](project/news/llm_labels_200.csv)했다. 팀원 두 사람의 독립 코딩과 일치도(κ)는 미검증이며 [200건 코딩표](project/news/coding_200.csv)에 원문 링크가 있다. 세 실험 모두 기존 최종 랜덤포레스트의 선정과 예측값을 유지했다.
 
 ## 연구 결과
 

@@ -1,3 +1,8 @@
 * text=auto eol=lf
 *.png binary
 *.gz binary
+*.pdf binary
+*.pptx binary
+# Preserve the exact bytes of inputs identified by hashes in the experiment manifests.
+project/news/*.csv -text whitespace=trailing-space,cr-at-eol
+project/forecast/*.csv -text whitespace=trailing-space,cr-at-eol
