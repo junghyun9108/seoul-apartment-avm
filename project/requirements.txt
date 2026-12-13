@@ -7,3 +7,5 @@ matplotlib==3.10.8
 statsmodels==0.15.0
 patsy==1.0.3
 xlrd==2.0.2
+lightgbm==4.7.0
+xgboost==3.4.1

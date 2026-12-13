@@ -8,10 +8,12 @@ from pathlib import Path
 for variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[variable] = "4"
 
+import lightgbm as lgb
 import numpy as np
 import pandas as pd
 import scipy
 import sklearn
+import xgboost as xgb
 from scipy.stats import wilcoxon
 from sklearn.cluster import KMeans
 from sklearn.compose import ColumnTransformer
@@ -28,7 +30,24 @@ from threadpoolctl import threadpool_limits
 FIELDS = ["date", "gu", "dong", "name", "lot", "area", "floor", "year", "amount", "cancelled", "deal_type"]
 BASIC = ["area", "floor", "age", "gu", "dong_key"]
 HISTORY = ["history_n", "complex_n", "log_baseline", "log_dong", "log_gu", "month_index", "cluster"]
-NAMES = ["baseline", "hedonic", "rf", "boost_basic", "boost_expanded"]
+NAMES = ["baseline", "hedonic", "rf", "boost_basic", "boost_expanded", "lightgbm", "xgboost"]
+GBM = ["lightgbm", "xgboost"]
+
+
+def gbm_grid(library):
+    """Eight configurations per library: learning rate x rounds x tree complexity."""
+    complexity = {"lightgbm": [{"num_leaves": 31}, {"num_leaves": 127}],
+                  "xgboost": [{"max_depth": 6}, {"max_depth": 10}]}[library]
+    leaf_floor = {"lightgbm": {"min_child_samples": 25}, "xgboost": {"min_child_weight": 25}}[library]
+    return [{"learning_rate": lr, "n_estimators": n, **c, **leaf_floor}
+            for lr in (0.05, 0.1) for n in (300, 600) for c in complexity]
+
+
+def make_gbm(library, params):
+    if library == "lightgbm":
+        return lgb.LGBMRegressor(objective="regression", random_state=42, n_jobs=8,
+                                 deterministic=True, force_row_wise=True, verbose=-1, **params)
+    return xgb.XGBRegressor(objective="reg:squarederror", tree_method="hist", random_state=42, n_jobs=8, **params)
 
 
 def write_json(path, obj):
@@ -235,7 +254,7 @@ def scores(actual, pred):
         "over10_pct":float(np.mean(p>y*1.1)*100)}
 
 
-def fit_stage(df, fitmask, evaluate, leaves, extra, out=None, chosen=None, validation_out=None, test_start=None):
+def fit_stage(df, fitmask, evaluate, leaves, extra, gbm_params, out=None, chosen=None, validation_out=None, test_start=None):
     local = df.copy()
     local["cluster"] = clusters(df, fitmask, out)
     train, target = local.loc[fitmask], local.loc[evaluate].copy()
@@ -266,6 +285,10 @@ def fit_stage(df, fitmask, evaluate, leaves, extra, out=None, chosen=None, valid
     qs = [np.exp(boost(leaves,q).fit(xe,y).predict(ee)) for q in (.05,.95)]
     target["lower_ppm"],target["upper_ppm"] = np.minimum(*qs),np.maximum(*qs)
     estimators = {"rf":(forest,xe,ee,expanded_cols), "boost_expanded":(expanded,xe,ee,expanded_cols), "boost_basic":(basic,xb,eb,BASIC)}
+    for library in GBM:
+        model = make_gbm(library, gbm_params[library]).fit(xe, y)
+        target[library] = np.exp(model.predict(ee))
+        estimators[library] = (model, xe, ee, expanded_cols)
     if validation_out:
         best = min(metrics_table(target,test_start),key=lambda r:r["mape_pct"])["model"]
         if best in estimators:
@@ -284,7 +307,42 @@ def fit_stage(df, fitmask, evaluate, leaves, extra, out=None, chosen=None, valid
         if chosen in estimators:
             model, train_matrix, test_matrix, names = estimators[chosen]
             explain(model, train_matrix, test_matrix, names, target, chosen, out)
+            if chosen in GBM:
+                contributions(model, chosen, test_matrix, names, target, out)
     return target
+
+
+LABELS = {"area": "전용면적", "floor": "층", "age": "건축연수", "gu": "자치구", "dong_key": "법정동",
+          "history_n": "동일 단지·면적대 비교거래 수", "complex_n": "단지 거래 수", "log_baseline": "비교거래 기준시세",
+          "log_dong": "법정동 평균 단가", "log_gu": "자치구 평균 단가", "month_index": "계약 시점",
+          "cluster": "단지 군집", "policy_rate_lag1": "전월 기준금리", "station_m": "역까지 거리", "geo_known": "좌표 확인 여부"}
+
+
+def contributions(model, chosen, matrix, names, target, out):
+    """Per-trade TreeSHAP (path-dependent) from the library itself, log price scale."""
+    if chosen == "lightgbm":
+        phi = model.predict(matrix, pred_contrib=True)
+    else:
+        phi = model.get_booster().predict(xgb.DMatrix(matrix), pred_contribs=True)
+    shap, base = phi[:, :-1], phi[:, -1]
+    if not np.allclose(base + shap.sum(axis=1), np.log(target[chosen].to_numpy()), atol=1e-5):
+        raise ValueError("Contributions do not add up to the log prediction")
+    order = np.argsort(-np.abs(shap), axis=1)[:, :5]
+    rows = np.arange(len(shap))[:, None]
+    top = pd.DataFrame({"row_id": target.row_id.to_numpy(), "source_row_id": target.source_row_id.to_numpy(),
+                        "base_log_ppm": base, "pred_log_ppm": np.log(target[chosen].to_numpy())})
+    for k in range(5):
+        top[f"feature_{k+1}"] = np.array(names)[order[:, k]]
+        top[f"shap_{k+1}"] = shap[rows[:, 0], order[:, k]]
+    top.to_csv(out / "contributions_top5.csv.gz", index=False, float_format="%.6g",
+               compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
+    in_top5 = np.zeros_like(shap, dtype=bool)
+    in_top5[rows, order] = True
+    pd.DataFrame({"split": "test", "feature": names, "label": [LABELS.get(n, n) for n in names], "n": len(shap),
+                  "top1_count": [int((order[:, 0] == i).sum()) for i in range(len(names))],
+                  "top5_count": in_top5.sum(axis=0), "top5_pct": 100 * in_top5.mean(axis=0),
+                  "mean_abs_shap": np.abs(shap).mean(axis=0), "mean_signed_shap": shap.mean(axis=0)}
+                 ).sort_values("top1_count", ascending=False).to_csv(out / "contribution_summary.csv", index=False, encoding="utf-8-sig")
 
 
 def explain(model, train_matrix, test_matrix, names, target, chosen, out):
@@ -359,6 +417,34 @@ def quarter_tune(df, validation_start, out):
     return int(tab.groupby("leaves").mape_pct.mean().idxmin())
 
 
+def tune_gbm(df, validation_start, extra, out):
+    """Same five quarterly folds as quarter_tune, on the expanded features with fold-time clusters."""
+    records = []
+    begin = pd.Timestamp(validation_start)
+    cols = BASIC + HISTORY + extra
+    for fold in range(5):
+        a = begin - pd.DateOffset(months=3*(5-fold))
+        b = a + pd.DateOffset(months=3)
+        fitmask = asof_training(df,a)
+        ev = df.date.ge(a)&df.date.lt(b)&(df.cancelled.isna() | (df.cancelled>=begin))&(df.date+pd.Timedelta(days=30)<begin)
+        if fitmask.sum()<100 or ev.sum()<10:
+            continue
+        frame = df.copy()
+        frame["cluster"] = clusters(df, fitmask)
+        train,test = frame.loc[fitmask],frame.loc[ev]
+        x,e = encode(train,test,cols)
+        for library in GBM:
+            for params in gbm_grid(library):
+                pred = np.exp(make_gbm(library,params).fit(x,np.log(train.actual_ppm)).predict(e))*test.area
+                records.append({"fold":fold+1,"start":str(a.date()),"library":library,
+                                "params":json.dumps(params,sort_keys=True),**scores(test.amount,pred)})
+        print(f"  GBM tuning fold {fold+1} done",flush=True)
+    tab = pd.DataFrame(records)
+    tab.to_csv(out/"tuning_gbm.csv",index=False)
+    mean = tab.groupby(["library","params"]).mape_pct.mean().reset_index()
+    return {lib: json.loads(g.loc[g.mape_pct.idxmin(),"params"]) for lib,g in mean.groupby("library")}
+
+
 def metrics_table(frame, actual_known_at=None):
     ok = frame.cancelled.isna() if actual_known_at is None else (frame.cancelled.isna() | (frame.cancelled>=actual_known_at)) & (frame.date+pd.Timedelta(days=30)<actual_known_at)
     tab=frame.loc[ok].dropna(subset=NAMES)
@@ -398,7 +484,7 @@ def report_results(frame, best, out):
             rq3.append({**record,"n":len(data),"basic_mape_pct":a.mean()*100,"expanded_mape_pct":b.mean()*100,"delta_pp":delta.mean()*100,"paired_wilcoxon_p":p})
     for fname, records in [("comparison",comparison),("segments",strata),("rq3",rq3),("intervals",intervals)]:
         pd.DataFrame(records).to_csv(out/(fname+".csv"),index=False,encoding="utf-8-sig")
-    export=["row_id","source_row_id"]+FIELDS+["split","actual_ppm","pred_ppm","lower_ppm","upper_ppm","pred_amount","lower_amount","upper_amount","residual_rate","baseline_ppm","history_n","baseline_level","cluster","model","hedonic","rf","boost_basic","boost_expanded"]+[c for c in ["policy_rate_lag1","station_m","households"] if c in frame]
+    export=["row_id","source_row_id"]+FIELDS+["split","actual_ppm","pred_ppm","lower_ppm","upper_ppm","pred_amount","lower_amount","upper_amount","residual_rate","baseline_ppm","history_n","baseline_level","cluster","model","hedonic","rf","boost_basic","boost_expanded"]+GBM+[c for c in ["policy_rate_lag1","station_m","households"] if c in frame]
     frame[export].to_csv(out/"predictions.csv.gz",index=False,float_format="%.10g",compression={"method":"gzip","compresslevel":4,"mtime":0})
 
 
@@ -423,18 +509,20 @@ def main():
     annual.to_csv(out/"annual.csv",index=False)
     print(f"Eligible {len(df):,}; tuning",flush=True)
     leaves=quarter_tune(df,val,out)
-    print(f"CV selected {leaves} leaves; validation",flush=True)
-    validation=fit_stage(df,asof_training(df,val),df.date.ge(val)&df.date.lt(test),leaves,extra,validation_out=out,test_start=test)
+    print(f"CV selected {leaves} leaves; tuning LightGBM/XGBoost",flush=True)
+    gbm_params=tune_gbm(df,val,extra,out)
+    print(f"CV selected {gbm_params}; validation",flush=True)
+    validation=fit_stage(df,asof_training(df,val),df.date.ge(val)&df.date.lt(test),leaves,extra,gbm_params,validation_out=out,test_start=test)
     val_selection=metrics_table(validation,test)
     best=min(val_selection,key=lambda r:r["mape_pct"])["model"]
-    write_json(out/"selection.json", {"selected":best,"selected_tree_leaves":leaves,"expanded_features":BASIC+HISTORY+extra,"rule":"lowest common-row MAPE in validation, only information available before test start", "candidate_metrics":val_selection,"fixed_test_start":args.test})
+    write_json(out/"selection.json", {"selected":best,"selected_tree_leaves":leaves,"gbm_params":gbm_params,"expanded_features":BASIC+HISTORY+extra,"rule":"lowest common-row MAPE in validation, only information available before test start", "candidate_metrics":val_selection,"fixed_test_start":args.test})
     print(f"Validation selected {best}; final evaluation",flush=True)
-    holdout=fit_stage(df,asof_training(df,test),df.date.ge(test),leaves,extra,out,best)
+    holdout=fit_stage(df,asof_training(df,test),df.date.ge(test),leaves,extra,gbm_params,out,best)
     both=pd.concat([validation.assign(split="validation"),holdout.assign(split="test")])
     report_results(both,best,out)
     with args.input.open("rb") as stream:
         digest=hashlib.file_digest(stream,"sha256").hexdigest()
-    write_json(out/"run.json",{"source_filename":args.input.name,"source_sha256":digest,"quality":quality,"stage": {"validation_training":int(asof_training(df,val).sum()),"final_training":int(asof_training(df,test).sum()),"validation_candidates_including_cancelled":len(validation),"test_candidates_including_cancelled":len(holdout)}, "period":{"start":args.start,"validation":args.validation,"test":args.test,"stop":args.stop}, "versions":{"sklearn":sklearn.__version__,"pandas":pd.__version__,"numpy":np.__version__,"scipy":scipy.__version__}})
+    write_json(out/"run.json",{"source_filename":args.input.name,"source_sha256":digest,"quality":quality,"stage": {"validation_training":int(asof_training(df,val).sum()),"final_training":int(asof_training(df,test).sum()),"validation_candidates_including_cancelled":len(validation),"test_candidates_including_cancelled":len(holdout)}, "period":{"start":args.start,"validation":args.validation,"test":args.test,"stop":args.stop}, "versions":{"sklearn":sklearn.__version__,"pandas":pd.__version__,"numpy":np.__version__,"scipy":scipy.__version__,"lightgbm":lgb.__version__,"xgboost":xgb.__version__}})
     print(pd.read_csv(out/"comparison.csv").to_string(index=False),flush=True)
 
 

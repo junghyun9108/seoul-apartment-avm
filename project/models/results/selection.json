@@ -1,6 +1,20 @@
 {
-  "selected": "rf",
+  "selected": "lightgbm",
   "selected_tree_leaves": 31,
+  "gbm_params": {
+    "lightgbm": {
+      "learning_rate": 0.1,
+      "min_child_samples": 25,
+      "n_estimators": 600,
+      "num_leaves": 127
+    },
+    "xgboost": {
+      "learning_rate": 0.05,
+      "max_depth": 10,
+      "min_child_weight": 25,
+      "n_estimators": 600
+    }
+  },
   "expanded_features": [
     "area",
     "floor",
@@ -41,9 +55,9 @@
     {
       "model": "rf",
       "n": 71590,
-      "mape_pct": 6.837885177968476,
+      "mape_pct": 6.8378851779684755,
       "hit10_pct": 81.97792987847464,
-      "mae_eok": 0.9043220021239385,
+      "mae_eok": 0.9043220021239383,
       "r2_total_price": 0.9530646439725664,
       "over10_pct": 8.255342924989524
     },
@@ -64,6 +78,24 @@
       "mae_eok": 0.949825862624227,
       "r2_total_price": 0.9402004001774267,
       "over10_pct": 8.07515016063696
+    },
+    {
+      "model": "lightgbm",
+      "n": 71590,
+      "mape_pct": 6.32779037294099,
+      "hit10_pct": 83.08003911160776,
+      "mae_eok": 0.8758296131074143,
+      "r2_total_price": 0.9544339026386146,
+      "over10_pct": 6.175443497695208
+    },
+    {
+      "model": "xgboost",
+      "n": 71590,
+      "mape_pct": 6.421340882545993,
+      "hit10_pct": 82.73222517111329,
+      "mae_eok": 0.8932180649087867,
+      "r2_total_price": 0.9513494788360222,
+      "over10_pct": 6.238301438748429
     }
   ],
   "fixed_test_start": "2026-01-01"

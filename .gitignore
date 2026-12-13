@@ -14,6 +14,7 @@ project/**/*.gz
 !project/geo/trade_geo.csv.gz
 !project/models/results/predictions.csv.gz
 !project/explanations/trade_shap_top5.csv.gz
+!project/models/results/contributions_top5.csv.gz
 project/explanations/.work*/
 project/macro/base-rate.html
 project/geo/complexes.csv
