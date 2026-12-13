@@ -1,0 +1,6 @@
+{
+  "name": "seoul-avm-final-report",
+  "private": true,
+  "description": "Builds docs/downloads/report.docx (final written report)",
+  "dependencies": { "docx": "^9.16.2" }
+}

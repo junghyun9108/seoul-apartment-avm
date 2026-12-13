@@ -4,7 +4,9 @@
 
 서울 아파트 매매 기록으로 계약 시점의 참고가격을 추정하고, 최근 비교 거래가 부족하거나 예측가격을 크게 벗어난 거래를 어떻게 해석할지 살펴본 대학원 팀프로젝트다. 공개 보고서에는 지역·기간별 집계와 연구 결과를 담았다. HTML을 내려받으면 인터넷 연결 없이 열람할 수 있다.
 
-[분석 보고서 PDF](docs/downloads/report.pdf) · [발표 자료 PPTX](docs/downloads/slides.pptx)
+**최종 보고서** [PDF](docs/downloads/report.pdf) · [Word](docs/downloads/report.docx) · **발표 자료** [PPTX](docs/downloads/slides.pptx) · [PDF](docs/downloads/slides.pdf)
+
+최종 보고서와 발표 자료는 최종 모델인 LightGBM 기준이다. 인터랙티브 HTML 보고서는 이전 최종 모델인 랜덤포레스트 기준이라 일부 수치가 다르다([변경 내역](MODEL_UPDATE.md)).
 
 ## 뉴스·시계열 예측과 거래별 설명 (12월 10일 보완)
 

@@ -52,7 +52,7 @@ XGBoost는 2026년 성적이 약간 더 좋지만 모델은 2025 검증으로 �
 
 - `project/explanations/`의 거래별 SHAP(랜덤포레스트 전용 C# 계산)은 갱신하지 않았다. LightGBM의 거래별 기여도는 `project/models/results/contribution_summary.csv`와 `contributions_top5.csv.gz`에 새로 만들었다. 라이브러리 내장 TreeSHAP이며, 기존의 참조 표본 기반 SHAP과 방식이 다르다.
 - `project/analysis/review50_summary.json`(상위 50건 원천 대조)은 원본 엑셀이 저장소에 없어 다시 실행하지 못했다.
-- `README.md`, HTML 보고서(`docs/index.html`), 보고서 PDF의 본문 수치는 아직 랜덤포레스트 기준이다.
+- HTML 보고서(`docs/index.html`)의 본문 수치는 아직 랜덤포레스트 기준이다. `README.md`와 최종 보고서(`docs/downloads/report.pdf`·`report.docx`)는 LightGBM 기준으로 갱신했다.
 
 ## 재현
 

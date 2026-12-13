@@ -24,3 +24,16 @@ python report/build_report.py --project project --output docs/index.html
 ```
 
 GitHub Pages는 `main` 브랜치의 `docs/`를 게시한다. 수정한 원본과 생성된 HTML을 함께 커밋하면 공개 페이지에도 반영된다.
+
+## 최종 서면 보고서
+
+`docs/downloads/report.docx`와 `report.pdf`는 기획안 목차를 따른 최종 보고서다(LightGBM 기준). 3장 EDA는 신민서가 작성한 원고에 수집일(12월 8일)·역거리 상관(−0.18)·금리 인상 시기·LightGBM 선정 근거 문장을 바로잡아 넣었다. 본문 수치는 `project/`의 결과 파일에서 옮겼고 출처 파일은 보고서 부록에 있다.
+
+```sh
+cd report/final
+npm install
+python figs.py ../.. figs
+node build.js ../.. ../../docs/downloads/report.docx
+```
+
+`build.js`가 만든 파일은 목차 필드가 비어 있다. Word에서 열어 목차를 갱신한 뒤 PDF로 저장한다.
