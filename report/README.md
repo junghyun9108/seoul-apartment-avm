@@ -27,7 +27,7 @@ GitHub Pages는 `main` 브랜치의 `docs/`를 게시한다. 수정한 원본과
 
 ## 최종 서면 보고서
 
-`docs/downloads/report.docx`와 `report.pdf`는 기획안 목차를 따른 최종 보고서다(LightGBM 기준). 3장 EDA는 신민서가 작성한 원고에 수집일(12월 8일)·역거리 상관(−0.18)·금리 인상 시기·LightGBM 선정 근거 문장을 바로잡아 넣었다. 본문 수치는 `project/`의 결과 파일에서 옮겼고 출처 파일은 보고서 부록에 있다.
+`docs/downloads/report.docx`와 `report.pdf`는 기획안 목차를 따른 최종 보고서다(LightGBM 기준). 3장 EDA는 신민서가 작성한 원고에 수집일(12월 8일)·역거리 상관(−0.18)·금리 인상 시기·LightGBM 선정 근거 문장을 바로잡아 넣었다. 12월 13일에는 위키백과 "Signs of AI writing" 기준으로 본문을 다시 읽고 굵은 글씨 남용과 근거 없는 해석 문장(…을 보여 준다, …신호다, …편이 현실적이다 등)을 사실 서술로 바꿨다. 본문 수치는 `project/`의 결과 파일에서 옮겼고 출처 파일은 보고서 부록에 있다.
 
 ```sh
 cd report/final
