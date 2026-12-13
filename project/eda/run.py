@@ -70,7 +70,7 @@ raw["ym"] = raw.date.dt.to_period("M")
 scope = in_scope(raw)
 base = raw.loc[scope & raw.cancelled.isna()].copy()
 base["log_ppm"] = np.log(base.ppm)
-SRC = "서울부동산정보광장 아파트 매매 실거래(2020.1~2026.9, 2026.12.7 수집)"
+SRC = "서울부동산정보광장 아파트 매매 실거래(2020.1~2026.9, 2026.12.8 수집)"
 
 # ---------------------------------------------------------------- 1. 정제 흐름
 steps = [("원자료(계약일 2020.1~2026.9)", len(raw))]

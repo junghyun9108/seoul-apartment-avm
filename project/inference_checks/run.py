@@ -51,7 +51,7 @@ def save_csv(df, name):
 
 def set_font():
     if Path("C:/Windows/Fonts/malgun.ttf").exists():
-        plt.rcParams["font.family"] = "Malgun Gothic"
+        plt.rcParams["font.family"] = ["Malgun Gothic", "DejaVu Sans"]  # DejaVu supplies U+2212 missing from Malgun
     else:
         fonts = {x.name for x in font_manager.fontManager.ttflist}
         plt.rcParams["font.family"] = next((v for v in ("Noto Sans CJK KR", "AppleGothic", "NanumGothic")
